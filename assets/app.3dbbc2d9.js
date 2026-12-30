@@ -13,7 +13,7 @@ json:["JSON Formatter","{ }","Developer","Format, minify and validate JSON.","Pa
 unit:["Unit Converter","⇄","Calculators","Convert length, weight and temperature.","Pick a measure and units, then type a value.",[["Which pound is used?","The international pound, 0.45359237 kg."],["Is temperature supported?","Yes: Celsius, Fahrenheit and Kelvin."]]]};
 Object.assign(TOOLS,{
 words:["Word Counter","Aa","Writing","Count words and characters.","Type or paste text. Counts update as you type.",[["How is reading time estimated?","At about 200 words per minute."]]],
-pass:["Password Generator","***","Security","Create strong random passwords.","Choose a length, generate and copy.",[["Is it saved?","No. ToolMitra does not store it."]]],
+pass:["Password Generator","***","Security","Create strong random passwords.","Choose a length, generate and copy.",[["Is it saved?","No. EasyWizzy does not store it."]]],
 emi:["EMI Calculator","₹","Finance","Work out monthly loan payments.","Enter the amount, yearly rate and months.",[["Are fees included?","No. Ask your lender about fees and taxes."]]],
 age:["Age Calculator","Age","Calculators","Find your exact age.","Choose your date of birth.",[["Which date is used?","Today on your device."]]]});
 Object.assign(TOOLS,{
@@ -50,11 +50,11 @@ $("cats").innerHTML=[...new Set(keys.map(k=>TOOLS[k][2]))].map(c=>`<h2>${c}</h2>
 $("search").oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;[...$("homeCards").children].forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);n+=!c.hidden});$("none").hidden=n>0};
 
 const PAGES={
-about:["About Us","ToolMitra offers free, simple online tools for users in India and around the world."],
+about:["About Us","EasyWizzy offers free, simple online tools for users in India and around the world."],
 contact:["Contact Us","Fill in the form and your email app will open with the message ready to send."],
-privacy:["Privacy Policy","Your tool inputs and files are processed in your browser and are not uploaded by ToolMitra. The Translator is an exception: when you press translate, your text is sent to Google. The site loads fonts and QR, PDF and face-detection libraries from third-party networks, which receive standard request data such as your IP address. If you email us, we receive what you send. This policy must be updated before analytics or ads are added."],
+privacy:["Privacy Policy","Your tool inputs and files are processed in your browser and are not uploaded by EasyWizzy. The Translator is an exception: when you press translate, your text is sent to Google. The site loads fonts and QR, PDF and face-detection libraries from third-party networks, which receive standard request data such as your IP address. If you email us, we receive what you send. This policy must be updated before analytics or ads are added."],
 terms:["Terms and Conditions","Use these tools lawfully and at your own risk. They are provided as is, without warranty. You are responsible for the content you process and for keeping copies of your original files."],
-disclaimer:["Disclaimer","Check important results yourself. ToolMitra is not liable for losses arising from conversions, compressed files, QR codes or formatted data."]};
+disclaimer:["Disclaimer","Check important results yourself. EasyWizzy is not liable for losses arising from conversions, compressed files, QR codes or formatted data."]};
 
 function route(){
 const k=document.body.dataset.page,tool=TOOLS[k],page=PAGES[k];
@@ -64,8 +64,8 @@ $("extra").hidden=!tool;
 if(tool){$("how").textContent=tool[4];$("faq").innerHTML=tool[5].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");$("rel").innerHTML=keys.filter(x=>x!==k&&TOOLS[x][2]===tool[2]).concat(keys.filter(x=>x!==k&&TOOLS[x][2]!==tool[2])).slice(0,3).map(card).join("")}
 if(page||!known){$("pt").textContent=page?page[0]:"404: page not found";$("pb").textContent=page?page[1]:"This address does not exist. Use the menu to go back."}
 const title=tool?tool[0]:page?page[0]:k==="dash"?"Dashboard":k==="pdftools"?"PDF Tools":known?k[0].toUpperCase()+k.slice(1):"Page not found";
-document.title=k==="home"?"ToolMitra | Free Online Tools by Bihari Babu":title+" | ToolMitra";
-document.querySelector('meta[name=description]').content=tool?tool[3]:"Free online tools from ToolMitra.";
+document.title=k==="home"?"EasyWizzy | Free Online Tools by Bihari Babu":title+" | EasyWizzy";
+document.querySelector('meta[name=description]').content=tool?tool[3]:"Free online tools from EasyWizzy.";
 if(tool)track(k);if(k!=="smile")stopCam();document.body.classList.toggle("cv",k==="resume");if(PDF[k])openPdf(k);if(k!=="video")$("vv").pause();if(k==="dash")dash();scrollTo(0,0)}
 const day=d=>d.toLocaleDateString("en-CA");
 let log={t:{},d:{}};try{const v=JSON.parse(localStorage.getItem("tm"));if(v&&v.t&&v.d)log=v}catch(e){}
@@ -111,7 +111,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/p
 const doc=await pdfjsLib.getDocument({data:await files[0].arrayBuffer(),isEvalSupported:false}).promise;if(doc.numPages>30)throw new Error("Use a PDF of 30 pages or fewer.");
 for(const [scale,q] of [[2,.75],[1.6,.65],[1.3,.55],[1,.5],[.8,.4]]){const out=await PDFDocument.create();
 for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(scale,3000/Math.max(base.width,base.height))}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;if(me!==pjob)return;const im=await out.embedJpg(c.toDataURL("image/jpeg",q));out.addPage([base.width,base.height]).drawImage(im,{x:0,y:0,width:base.width,height:base.height})}
-const bytes=await out.save();if(me!==pjob)return;if(bytes.length<=max){save(new Blob([bytes],{type:"application/pdf"}),"toolmitra-compressed.pdf");say("pmsg",`Done. ${kb(files[0].size)} reduced to ${kb(bytes.length)}. Download started.`);return}}
+const bytes=await out.save();if(me!==pjob)return;if(bytes.length<=max){save(new Blob([bytes],{type:"application/pdf"}),"easywizzy-compressed.pdf");say("pmsg",`Done. ${kb(files[0].size)} reduced to ${kb(bytes.length)}. Download started.`);return}}
 say("pmsg","Could not reach that size. Try a higher target or split the PDF.",true)}
 else if(k==="pdf2jpg"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const doc=await pdfjsLib.getDocument({data:await files[0].arrayBuffer(),isEvalSupported:false}).promise,sel=pages($("pr").value,doc.numPages,true);if(sel.length>30)throw new Error("Choose up to 30 pages at a time.");
@@ -128,7 +128,7 @@ if(k==="rotate")pages($("pr").value,n,true).forEach(i=>all[i].setRotation(PDFLib
 if(k==="pagenum")all.forEach((pg,i)=>stamp(pg,String(i+1),font,11,w=>[w/2-4,22]));
 if(k==="watermark"){const t=$("pw").value.trim();if(!t)throw new Error("Type the watermark text.");try{font.encodeText(t)}catch(e){throw new Error("Use English letters and common symbols.")}
 all.forEach(pg=>{const c=pg.getCropBox(),size=Math.min(c.width,c.height)*.8/font.widthOfTextAtSize(t,1),half=font.widthOfTextAtSize(t,size)*.354;stamp(pg,t,font,size,(w,h)=>[w/2-half,h/2-half],45)})}}}
-const bytes=await out.save();if(me!==pjob)return;save(new Blob([bytes],{type:"application/pdf"}),`toolmitra-${k}.pdf`);say("pmsg",`Done. ${out.getPageCount()} pages, ${kb(bytes.length)}. Download started.`)}}
+const bytes=await out.save();if(me!==pjob)return;save(new Blob([bytes],{type:"application/pdf"}),`easywizzy-${k}.pdf`);say("pmsg",`Done. ${out.getPageCount()} pages, ${kb(bytes.length)}. Download started.`)}}
 catch(e){if(me===pjob)say("pmsg",/encrypt|password/i.test(e.message)?"This PDF is password-protected and is not supported.":/^(Type|Use|Choose|You)/.test(e.message)?e.message:"Could not process this file. It may be damaged.",true)}
 finally{if(me===pjob)$("prun").disabled=false}};
 let cam=null,camJob=0;
@@ -166,7 +166,7 @@ const weak=lum($("bg").value)-lum($("fg").value)<100;
 say("qm",weak?"These colors may not scan. Use dark on light.":"QR code ready.",weak);
 }catch(e){say("qm","That text is too long for a QR code. Shorten it.",true)}}
 ["qt","fg","bg","qs"].forEach(i=>$(i).oninput=drawQR);
-$("qd").onclick=()=>$("qc").toBlob(b=>save(b,"toolmitra-qr.png"));
+$("qd").onclick=()=>$("qc").toBlob(b=>save(b,"easywizzy-qr.png"));
 $("qcopy").onclick=()=>copy($("qt").value&&payload(),"qm");
 
 /* Image */
@@ -208,7 +208,7 @@ if(m){const before=t.slice(0,+m[1]).split("\n");where=` (line ${before.length}, 
 return say("jm","Invalid JSON"+where+": "+e.message,true)}
 if(a==="format")$("jt").value=JSON.stringify(data,null,2);
 if(a==="min")$("jt").value=JSON.stringify(data);
-if(a==="save")save(new Blob([t],{type:"application/json"}),"toolmitra.json");
+if(a==="save")save(new Blob([t],{type:"application/json"}),"easywizzy.json");
 say("jm",a==="save"?"Download started.":"Valid JSON.")});
 
 /* Units: factor to base unit (meter, kilogram) */
@@ -266,13 +266,148 @@ $("ssnap").onclick=()=>{const v=$("sv");if(!v.videoWidth)return say("sm2","Camer
 $("sf").onchange=$("sphone").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;stopCam();try{const b=await createImageBitmap(f);usePic(canvasFrom(b,b.width,b.height));b.close()}catch(err){say("sm2","This photo could not be read.",true)}};
 $("sfr").onchange=$("sn").oninput=frame;
 $("swords").onclick=()=>{word=WORDS[(WORDS.indexOf(word)+1)%WORDS.length];frame()};
-$("sd").onclick=()=>{$("simg").src=$("sc").toDataURL("image/png");$("ssave").hidden=false;$("sc").toBlob(b=>save(b,"toolmitra-smile.png"))};
+$("sd").onclick=()=>{$("simg").src=$("sc").toDataURL("image/png");$("ssave").hidden=false;$("sc").toBlob(b=>save(b,"easywizzy-smile.png"))};
 
 $("yr").textContent=Math.max(2027,new Date().getFullYear());$("totop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 
-function resume(){const sh=$("rsheet");sh.innerHTML="";const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;sh.append(e)};add("h2",$("rName").value||"Your name");add("p",$("rRole").value);add("p",$("rContact").value);
-["Summary","Experience","Education","Skills"].forEach(n=>{const v=$("r"+n).value.trim();if(v){add("h3",n);add("p",v)}})}
-["Name","Role","Contact","Summary","Experience","Education","Skills"].forEach(n=>$("r"+n).oninput=resume);resume();$("rprint").onclick=()=>window.print();
+const RFIELDS=["Name","Role","City","Phone","Email","Portfolio","Linkedin","Github","Summary","Skills","Projects","Experience","Education","Achievements","Certs","Lang"];
+const RPRESETS={
+mern:{
+Name:"RAHUL KUMAR SHARMA",
+Role:"",
+City:"Gurugram, 122022, Haryana",
+Phone:"+91 98765 43210",
+Email:"rahul.sharma@gmail.com",
+Portfolio:"https://portfolio-demo.vercel.app",
+Linkedin:"https://linkedin.com/in/rahul-sharma-dev",
+Github:"https://github.com/rahul-sharma-dev",
+Summary:"Full-Stack MERN Developer with 1+ year of hands-on experience building and deploying scalable web applications, including production systems involving secure data handling and visualization. Proficient in Node.js, Express.js, MongoDB, and React.js, with strong expertise in REST API development, JWT-based authentication, and performance optimization. Experienced integrating third-party services (media storage, email, OAuth) to enhance product functionality and user experience. Skilled with Git, Docker, and cloud deployment workflows across Vercel, Render, and Railway.",
+Skills:"- Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3\n- Frontend: React.js, Next.js, Redux Toolkit, Redux-Saga, React Router, Tailwind CSS, MUI, Bootstrap\n- Backend: Node.js, Express.js, JWT Authentication, Nodemailer, MVC Architecture\n- Databases: MongoDB, PostgreSQL\n- Storage & Media: Cloudinary, Multer\n- Architecture: SaaS, CMS, Admin Panels, RESTful API Design\n- Integrations: OAuth 2.0, Third-Party REST APIs\n- Tools & Deployment: Git/GitHub, Docker, Vercel, Netlify, Render, Railway",
+Projects:"ShopSphere | E-Commerce Web Application (Live: ShopSphere)\n- Built a full-featured e-commerce web application using React.js, Redux Toolkit, and Redux-Saga for scalable state management.\n- Implemented seamless navigation with React Router and optimized large product listings for faster rendering.\n- Integrated RESTful APIs and interactive UI components to enable real-time data updates.\n\nBabyCare | School Management Web Application (Live: BabyCare)\n- Built a scalable school web application using the MERN stack for efficient data management and parent communication.\n- Designed clean navigation and optimized large data listings to improve performance and usability.\n- Integrated RESTful APIs and role-based dashboards for teachers and admins.\n\nMinor Projects\n- Weather App - React.js, Weather API, real-time updates, responsive UI | weatherapp-demo.vercel.app\n- GreenCart - MERN stack online shopping and delivery web application | greencart-demo.vercel.app\n- Wanderlust - MERN stack travel booking web application with modern UI | wanderlust-demo.onrender.com",
+Experience:"Knowledge Spatial Private Limited - MERN Stack Developer | June 2025 - Present\n- Build and maintain production-grade web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js) for real-world clients.\n- Contribute to secure, scalable enterprise projects involving sensitive data handling and visualization.\n- Design and develop RESTful APIs and integrate frontend with backend services for seamless functionality.\n- Implement authentication (JWT), data management, and performance optimization for high-reliability applications.\n- Debug and resolve issues across the stack and collaborate with cross-functional teams for on-time delivery.\n\nS.O Infotech Private Limited - MERN Stack Trainee | Dec 2024 - May 2025\n- Completed 6 months of intensive MERN stack training followed by hands-on production development.\n- Built real-world full-stack applications and REST APIs using MongoDB, Express.js, React.js, and Node.js under mentorship.",
+Education:"B.Tech, Computer Science Engineering | Dr. A.P.J Abdul Kalam Technical University | 2021 - 2025 | CGPA: 7.8\nClass XII (PCM - CBSE) | Kendriya Vidyalaya, Gurugram | 2021 | 86.4%\nClass X (CBSE) | Kendriya Vidyalaya, Gurugram | 2019 | 89.2%",
+Achievements:"- Diagnosed and resolved complex production bugs, improving application performance and stability in live projects.\n- Owned key modules end-to-end — from development through cloud deployment — ensuring high-quality delivery.\n- Collaborated closely with cross-functional teams to consistently deliver scalable solutions on schedule.",
+Certs:"- Full Stack Web Development (MERN) Certification — Apna College (2024)\n- JavaScript Algorithms & Data Structures — freeCodeCamp",
+Lang:"English (Fluent), Hindi (Native)"
+},
+fresher:{
+Name:"AARAV KUMAR",
+Role:"B.Tech Graduate | Software & Web Developer",
+City:"Patna, 800001, Bihar",
+Phone:"+91 98765 43210",
+Email:"aarav.kumar@gmail.com",
+Portfolio:"https://aarav-portfolio.vercel.app",
+Linkedin:"https://linkedin.com/in/aarav-kumar",
+Github:"https://github.com/aarav-kumar",
+Summary:"Motivated Computer Science graduate with strong foundation in web development, Python, JavaScript, and SQL. Quick learner with hands-on internship and academic project experience seeking an entry-level software developer role to build reliable products.",
+Skills:"- Languages: JavaScript (ES6+), Python, HTML5, CSS3, SQL\n- Frontend: React.js, Tailwind CSS, Bootstrap, Responsive Design\n- Backend & DB: Node.js, Express.js, MySQL, MongoDB\n- Tools: Git, GitHub, VS Code, Postman, MS Excel",
+Projects:"Smart Student Portal | HTML, CSS, JavaScript, MySQL\n- Created a student attendance, timetable, and notice board web app used by 120+ classmates.\n- Added instant search, filter, and printable PDF report export.\n\nPersonal Expense Tracker | React.js, LocalStorage\n- Built a daily budget tracker with category breakdown and monthly chart summary.",
+Experience:"BrightApps Technologies - Web Development Intern | May 2025 - Jul 2025\n- Built responsive landing pages and interactive forms using HTML, CSS, and JavaScript.\n- Reduced page load time by 30% by compressing assets and cleaning unused code.\n- Collaborated with senior developers on testing and bug fixes using Git.",
+Education:"B.Tech, Computer Science Engineering | Bihar Engineering University | 2021 - 2025 | CGPA: 8.2/10\nClass XII (PCM - BSEB) | Patna Collegiate School | 2021 | 84.6%\nClass X (CBSE) | DAV Public School, Patna | 2019 | 90.0%",
+Achievements:"- Winner, Inter-College Hackathon 2024 for Best Utility Web Prototype.\n- Solved 250+ DSA coding problems across LeetCode and HackerRank.",
+Certs:"- Responsive Web Design Certification — freeCodeCamp (2024)\n- Python Programming Fundamentals — Coursera (2024)",
+Lang:"English (Fluent), Hindi (Native)"
+},
+office:{
+Name:"ROHIT SINGH",
+Role:"Accounts & Office Executive",
+City:"Lucknow, 226001, Uttar Pradesh",
+Phone:"+91 99887 76655",
+Email:"rohit.singh@gmail.com",
+Portfolio:"",
+Linkedin:"https://linkedin.com/in/rohit-singh-accounts",
+Github:"",
+Summary:"Detail-oriented Commerce graduate with 2+ years of hands-on experience in TallyPrime, GST return filing, billing, bank reconciliation, and office administration. Accurate in maintaining ledgers, vendor payments, and monthly MIS reports.",
+Skills:"- Accounting: TallyPrime, GST Billing, Ledger Scrutiny, Bank Reconciliation, TDS\n- Taxation: GSTR-1, GSTR-3B Preparation, E-Way Bill, E-Invoicing\n- Office & Data: MS Excel (VLOOKUP, Pivot Tables, Formulas), MS Word, PowerPoint\n- Administration: Petty Cash, Salary Sheets, Vendor Follow-ups, Filing",
+Projects:"Automated Monthly MIS & Expense Tracker | MS Excel\n- Designed linked monthly sales, GST, and petty cash dashboards, saving 4 hours every week.",
+Experience:"Sharma Traders & Distributors - Accounts Executive | Apr 2024 - Present\n- Managed daily sales/purchase vouchers, bank reconciliation, and party ledgers in TallyPrime.\n- Prepared monthly GSTR-1 and GSTR-3B data for 180+ B2B invoices with 100% on-time filing.\n- Handled vendor payments, employee attendance, and salary sheets in MS Excel.\n\nApex Coaching Centre - Office Assistant | May 2023 - Mar 2024\n- Maintained student fee registers, payment receipts, and daily enquiry records.\n- Coordinated office correspondence, document verification, and parent support.",
+Education:"B.Com (Honours) | University of Lucknow | 2020 - 2023 | 72.5%\nClass XII (Commerce - UP Board) | Government Jubilee Inter College | 2020 | 81.0%\nClass X (UP Board) | Government Jubilee Inter College | 2018 | 84.5%",
+Achievements:"- Zero audit discrepancies across 2 consecutive financial years.\n- Recognized for streamlining invoice verification and reducing payment turnaround time.",
+Certs:"- TallyPrime with GST Certification — NIELIT (2023)\n- Course on Computer Concepts (CCC) — Grade A",
+Lang:"Hindi (Native), English (Fluent)"
+},
+sales:{
+Name:"ANANYA GUPTA",
+Role:"Business Development & Marketing Executive",
+City:"Jaipur, 302001, Rajasthan",
+Phone:"+91 97654 32109",
+Email:"ananya.gupta@gmail.com",
+Portfolio:"",
+Linkedin:"https://linkedin.com/in/ananya-gupta-sales",
+Github:"",
+Summary:"Result-driven Sales & Marketing professional with strong client communication, B2B lead generation, and digital campaign skills. Proven track record of exceeding monthly targets and building long-term client relationships.",
+Skills:"- Sales: B2B & B2C Sales, Lead Generation, Cold Outreach, Client Demos, Negotiation\n- Marketing: Meta Ads, WhatsApp Campaigns, Social Media Strategy, Content Planning\n- Tools: HubSpot CRM, Google Analytics, Canva, MS PowerPoint, MS Excel",
+Projects:"Festive Retail Lead Funnel | Meta Ads, Google Forms, Canva\n- Created a targeted local campaign that generated 350+ qualified customer enquiries in 3 weeks.",
+Experience:"GrowthReach Digital - Business Development Executive | Mar 2024 - Present\n- Generated 40+ qualified B2B leads monthly via LinkedIn outreach and client referrals.\n- Exceeded quarterly revenue target by 118% through consultative demos and timely follow-ups.\n- Managed end-to-end CRM pipeline and post-onboarding client retention.\n\nUrbanKart Retail - Marketing Intern | Jul 2023 - Feb 2024\n- Executed social media promotions, catalog updates, and festive discount campaigns.\n- Improved local ad click-through rate by 24% through A/B creative testing.",
+Education:"BBA (Marketing) | University of Rajasthan | 2020 - 2023 | 76.0%\nClass XII (Commerce - CBSE) | Maharani Gayatri Devi School | 2020 | 87.2%\nClass X (CBSE) | Maharani Gayatri Devi School | 2018 | 89.0%",
+Achievements:"- Awarded Top Performer Q3 2024 for achieving highest monthly client conversions.\n- Built and managed 60+ active B2B client accounts with 92% retention.",
+Certs:"- Fundamentals of Digital Marketing — Google Digital Garage\n- HubSpot Inbound Sales Certification",
+Lang:"English (Fluent), Hindi (Native)"
+}
+};
+let rTpl="ats",rCur="mern";
+function loadRPreset(k){rCur=k;const p=RPRESETS[k];if(!p)return;RFIELDS.forEach(f=>$("r"+f).value=p[f]||"");[...$("rpreset").children].forEach(b=>b.classList.toggle("sel",b.dataset.p===k));resume()}
+function rText(parent,text){
+const re=/(https?:\/\/[^\s|]+|(?:[a-z0-9-]+\.)+(?:vercel\.app|onrender\.com|netlify\.app|github\.io|com|in|org)(?:\/[^\s|]*)?)/gi;
+let last=0,m;
+while((m=re.exec(text))!==null){
+if(m.index>last)parent.append(document.createTextNode(text.slice(last,m.index)));
+const raw=m[0],a=document.createElement("a");
+a.href=/^https?:\/\//i.test(raw)?raw:"https://"+raw;
+a.target="_blank";a.rel="noopener noreferrer";a.textContent=raw;parent.append(a);
+last=re.lastIndex}
+if(last<text.length)parent.append(document.createTextNode(text.slice(last)))}
+function rBlock(parent,title,text,kind){if(!text.trim())return;const h=document.createElement("h3");h.textContent=title;parent.append(h);
+if(kind==="tags"){const box=document.createElement("div");box.className="rtags";text.split(/[,\n]+/).map(s=>s.replace(/^[-•*]\s+/,"").replace(/^[^:]+:\s*/,"").trim()).filter(Boolean).forEach(s=>{const sp=document.createElement("span");sp.textContent=s;box.append(sp)});parent.append(box);return}
+let ul=null;const flush=()=>{if(ul){parent.append(ul);ul=null}};
+const lines=text.split(/\r?\n/);
+lines.forEach((raw,idx)=>{const line=raw.trim();if(!line){flush();return}
+if(/^[-•*]\s+/.test(line)){if(!ul)ul=document.createElement("ul");const li=document.createElement("li");const body=line.replace(/^[-•*]\s+/,"");
+if(kind==="skills"){const ci=body.indexOf(":");if(ci>0&&ci<28){const b=document.createElement("strong");b.textContent=body.slice(0,ci+1)+" ";li.append(b);rText(li,body.slice(ci+1).trim());ul.append(li);return}}
+rText(li,body);ul.append(li);return}
+flush();
+if(kind==="edu"&&line.includes("|")){const parts=line.split("|").map(s=>s.trim()).filter(Boolean);
+const row=document.createElement("div");row.className="ritem-head";
+const deg=document.createElement("span");deg.textContent=parts[0];row.append(deg);
+const yr=parts.find(p=>/\b(19|20)\d{2}\b/.test(p));
+if(yr){const meta=document.createElement("span");meta.className="ritem-meta";meta.textContent=yr;row.append(meta)}
+parent.append(row);
+const rest=parts.slice(1).filter(p=>p!==yr);
+if(rest.length){const sub=document.createElement("div");sub.className="redu-sub";sub.textContent=rest.join(" | ");parent.append(sub)}
+return}
+if(kind==="proj"&&line.includes("|")){const sub=document.createElement("div");sub.className="rsub";rText(sub,line);parent.append(sub);return}
+if(line.includes("|")){const parts=line.split("|").map(s=>s.trim()).filter(Boolean),row=document.createElement("div"),main=document.createElement("span"),meta=document.createElement("span");row.className="ritem-head";meta.className="ritem-meta";
+if(parts.length>=3){main.textContent=parts[0]+" — "+parts[1];meta.textContent=parts.slice(2).join(" · ")}else{main.textContent=parts[0];meta.textContent=parts[1]||""}
+row.append(main,meta);parent.append(row);return}
+if((kind==="proj"||kind==="exp")&&line.length<55&&!/[.!?]$/.test(line)&&lines[idx+1]&&/^[-•*]\s+/.test(lines[idx+1].trim())){const sub=document.createElement("div");sub.className="rsub";sub.textContent=line;parent.append(sub);return}
+const p=document.createElement("p");rText(p,line);parent.append(p)});flush()}
+function addJoinRow(hd,cls,items){if(!items.length)return;const div=document.createElement("div");div.className=cls;
+items.forEach((it,i)=>{if(i){const sp=document.createElement("span");sp.className="rsep";sp.textContent=" | ";div.append(sp)}
+if(it.href){const a=document.createElement("a");a.href=it.href;if(!it.href.startsWith("mailto:")){a.target="_blank";a.rel="noopener noreferrer"}a.textContent=it.label;div.append(a)}
+else{const s=document.createElement("span");s.textContent=it.label;div.append(s)}});hd.append(div)}
+function resume(){const sh=$("rsheet");sh.innerHTML="";sh.dataset.tpl=rTpl;
+const hd=document.createElement("div");hd.className="rh";
+const h2=document.createElement("h2");h2.textContent=$("rName").value.trim()||"YOUR NAME";hd.append(h2);
+const role=$("rRole").value.trim();if(role){const rp=document.createElement("div");rp.className="rrole";rp.textContent=role;hd.append(rp)}
+const cItems=[];
+if($("rCity").value.trim())cItems.push({label:$("rCity").value.trim()});
+if($("rPhone").value.trim())cItems.push({label:$("rPhone").value.trim()});
+if($("rEmail").value.trim()){const em=$("rEmail").value.trim();cItems.push({label:em,href:"mailto:"+em})}
+addJoinRow(hd,"rcontact",cItems);
+const lItems=[$("rPortfolio").value,$("rLinkedin").value,$("rGithub").value].map(v=>v.trim()).filter(Boolean).map(v=>({label:v,href:/^https?:\/\//i.test(v)?v:"https://"+v}));
+addJoinRow(hd,"rlinks",lItems);
+sh.append(hd);
+const skillKind=rTpl==="modern"||rTpl==="split"?"tags":"skills";
+const secs=[["Summary",$("rSummary").value,"text"],["Skills",$("rSkills").value,skillKind],["Projects",$("rProjects").value,"proj"],["Work Experience",$("rExperience").value,"exp"],["Education",$("rEducation").value,"edu"],["Achievements",$("rAchievements").value,"list"],["Certifications",$("rCerts").value,"list"],["Languages",$("rLang").value,"text"]];
+if(rTpl==="split"){const body=document.createElement("div"),side=document.createElement("div"),main=document.createElement("div");body.className="rbody";side.className="rside";main.className="rmain";
+[1,5,6,7].forEach(i=>rBlock(side,secs[i][0],secs[i][1],secs[i][2]));[0,2,3,4].forEach(i=>rBlock(main,secs[i][0],secs[i][1],secs[i][2]));
+body.append(side,main);sh.append(body)}else{secs.forEach(s=>rBlock(sh,s[0],s[1],s[2]))}}
+[...$("rtpl").children].forEach(b=>b.onclick=()=>{rTpl=b.dataset.t;[...$("rtpl").children].forEach(x=>x.classList.toggle("sel",x===b));resume()});
+[...$("rpreset").children].forEach(b=>b.onclick=()=>loadRPreset(b.dataset.p));
+RFIELDS.forEach(f=>$("r"+f).oninput=resume);
+$("rreset").onclick=()=>loadRPreset(rCur);
+$("rclear").onclick=()=>{RFIELDS.forEach(f=>$("r"+f).value="");resume();$("rName").focus()};
+loadRPreset("mern");$("rprint").onclick=()=>window.print();$("rprint2").onclick=()=>window.print();
 function sip(){const P=+$("sm").value,i=+$("sr").value/1200,y=+$("sy").value,n=y*12;if(!(P>0&&i>=0&&i<=.05&&Number.isInteger(n)&&n>0&&y<=50))return say("smsg","Enter an amount, a return from 0 to 60% and up to 50 years.",true);
 const v=i?P*(Math.pow(1+i,n)-1)/i*(1+i):P*n;say("smsg",`Invested ${rs(Math.round(P*n))}, estimated returns ${rs(Math.round(v-P*n))}, total ${rs(Math.round(v))}.`)}
 $("sm").oninput=$("sr").oninput=$("sy").oninput=sip;
@@ -324,14 +459,14 @@ try{const bmp=await createImageBitmap(f),c=document.createElement("canvas"),x=c.
 let blob=null;for(let q=95;q>=10;q-=5){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q/100));if(b.size<=max){blob=b;break}}
 if(me!==job)return;if(!blob)return say("rm","Cannot fit that KB limit. Use smaller pixel sizes or a higher limit.",true);
 photo=blob;URL.revokeObjectURL($("rp").src);$("rp").src=URL.createObjectURL(blob);$("rp").hidden=false;$("rd").disabled=false;say("rm",`Ready: ${w} × ${h} px, ${kb(blob.size)}.`)}catch(e){say("rm","This image could not be read. Try another file.",true)}};
-$("rd").onclick=()=>photo&&save(photo,"toolmitra-photo.jpg");
+$("rd").onclick=()=>photo&&save(photo,"easywizzy-photo.jpg");
 
 Object.keys(QT).forEach(t=>{const b=document.createElement("button");b.className="alt"+(t===qtype?" sel":"");b.textContent=t;b.onclick=()=>{qtype=t;[...$("qtypes").children].forEach(x=>x.classList.toggle("sel",x===b));$("ql").textContent=QT[t][0];$("qbl").textContent=QT[t][1]||"";$("qbw").hidden=!QT[t][1];$("qt").value=$("qb").value="";$("qt").placeholder=t==="URL"?"https://example.com":"";drawQR()};$("qtypes").append(b)});
 [["Black","#000000"],["Navy","#14306b"],["Red","#9b1c1c"],["Purple","#5b21b6"],["Green","#14532d"]].forEach(p=>{const b=document.createElement("button");b.textContent=p[0];b.style.background=p[1];b.onclick=()=>{$("fg").value=p[1];$("bg").value="#ffffff";drawQR()};$("pre").append(b)});
 $("qb").oninput=$("ec").onchange=drawQR;
 $("qlogo").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f),c=document.createElement("canvas"),m=Math.min(b.width,b.height);c.width=c.height=300;c.getContext("2d").drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,300,300);b.close();logo=c;drawQR()}catch(err){say("qm","This image could not be read.",true)}};
 $("qlx").onclick=()=>{logo=null;$("qlogo").value="";drawQR()};
-$("qsvg").onclick=()=>{const n=matrix.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(matrix.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;save(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${$("qs").value}" height="${$("qs").value}" viewBox="0 0 ${n+8} ${n+8}"><rect width="100%" height="100%" fill="${$("bg").value}"/><path fill="${$("fg").value}" d="${d}"/>${logo?`<rect x="${(n+8)*.39}" y="${(n+8)*.39}" width="${(n+8)*.22}" height="${(n+8)*.22}" fill="#fff"/><image x="${(n+8)*.4}" y="${(n+8)*.4}" width="${(n+8)*.2}" height="${(n+8)*.2}" href="${logo.toDataURL()}"/>`:""}</svg>`],{type:"image/svg+xml"}),"toolmitra-qr.svg")};
+$("qsvg").onclick=()=>{const n=matrix.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(matrix.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;save(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${$("qs").value}" height="${$("qs").value}" viewBox="0 0 ${n+8} ${n+8}"><rect width="100%" height="100%" fill="${$("bg").value}"/><path fill="${$("fg").value}" d="${d}"/>${logo?`<rect x="${(n+8)*.39}" y="${(n+8)*.39}" width="${(n+8)*.22}" height="${(n+8)*.22}" fill="#fff"/><image x="${(n+8)*.4}" y="${(n+8)*.4}" width="${(n+8)*.2}" height="${(n+8)*.2}" href="${logo.toDataURL()}"/>`:""}</svg>`],{type:"image/svg+xml"}),"easywizzy-qr.svg")};
 
 $("wt").oninput=()=>{const t=$("wt").value,w=t.trim()?t.trim().split(/\s+/).length:0;say("wm",`${w} words, ${[...t].length} characters, about ${Math.ceil(w/200)} min read`)};
 function pass(){const set="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?",lim=2**32-2**32%set.length,a=new Uint32Array(1);let o="";while(o.length<+$("pl").value){crypto.getRandomValues(a);if(a[0]<lim)o+=set[a[0]%set.length]}$("po").value=o;$("plv").textContent=$("pl").value;say("pm","")}
