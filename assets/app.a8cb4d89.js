@@ -79,19 +79,34 @@ const day=d=>d.toLocaleDateString("en-CA");
 let log={t:{},d:{}};try{const v=JSON.parse(localStorage.getItem("tm"));if(v&&v.t&&v.d)log=v}catch(e){}
 function store(){try{localStorage.setItem("tm",JSON.stringify(log))}catch(e){}}
 function track(k){log.t[k]=(log.t[k]||0)+1;const d=day(new Date());log.d[d]=(log.d[d]||0)+1;log.r=[{k,at:Date.now()},...(Array.isArray(log.r)?log.r:[])].slice(0,5);store()}
-function bars(id,a){const max=Math.max(1,...a.map(x=>x[1]));$(id).innerHTML=a.map(x=>`<div><b>${x[1]}</b><i style="height:${x[1]/max*75}%"></i>${x[0]}</div>`).join("")}
-function dash(){const all=Object.keys(TOOLS),n=k=>Number(log.t[k])||0,total=all.reduce((s,k)=>s+n(k),0),top=[...all].sort((a,b)=>n(b)-n(a))[0];
-$("side").innerHTML='<a class="act" href="dash.html">Dashboard</a>'+all.map(k=>`<a href="${k}.html">${TOOLS[k][0]}</a>`).join("");
-$("d1").textContent=total;$("d2").textContent=Number(log.d[day(new Date())])||0;$("d3").textContent=total?TOOLS[top][0]:"None yet";$("d4").textContent=all.filter(n).length+"/"+all.length;
+let dCat="All";
+function bars(id,a){const ranked=a.filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,10);
+if(!ranked.length){$(id).innerHTML="<p>Use any tool to see your most visited tools here.</p>";return}
+const max=Math.max(1,...ranked.map(x=>x[1]));
+$(id).innerHTML=ranked.map(([name,val])=>`<div class="bar-row"><span class="bar-name">${name}</span><div class="bar-track"><i style="width:${Math.max(4,val/max*100)}%"></i></div><span class="bar-val">${val}</span></div>`).join("")}
+function renderQuick(){const q=($("dsearch").value||"").trim().toLowerCase();
+const list=keys.filter(k=>(dCat==="All"||TOOLS[k][2]===dCat)&&(TOOLS[k][0]+" "+TOOLS[k][2]).toLowerCase().includes(q));
+$("quick").innerHTML=list.length?list.map(k=>`<a href="${k}.html"><b>${EX[k][0]}</b>${TOOLS[k][0]}<small>${TOOLS[k][2]}</small></a>`).join(""):"<p>No tools match your filter.</p>"}
+function dash(){const all=keys,n=k=>Number(log.t[k])||0,total=all.reduce((s,k)=>s+n(k),0),tried=all.filter(n).length,top=[...all].sort((a,b)=>n(b)-n(a))[0];
+const cats=["All",...new Set(all.map(k=>TOOLS[k][2]))];
+$("side").innerHTML='<a class="act" href="dash.html"><span>Overview</span><span>●</span></a><div class="side-lbl">Categories</div>'+
+cats.map(c=>`<button type="button" class="${c===dCat?"act":""}" data-dc="${c}"><span>${c}</span><small>${c==="All"?all.length:all.filter(k=>TOOLS[k][2]===c).length}</small></button>`).join("")+
+'<div class="side-lbl">Pages</div><a href="tools.html">All tools</a><a href="pdftools.html">PDF tools</a><a href="resume.html">Resume Maker</a>';
+[...$("side").querySelectorAll("[data-dc]")].forEach(b=>b.onclick=()=>{dCat=b.dataset.dc;dash()});
+$("d1").textContent=total;$("d2").textContent=Number(log.d[day(new Date())])||0;
+$("d3").innerHTML=total?`<a href="${top}.html" style="text-decoration:underline">${TOOLS[top][0]}</a>`:"None yet";
+$("d4").textContent=tried+"/"+all.length;$("dprog").style.width=(tried/all.length*100)+"%";
 const h=new Date().getHours();$("hi").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
-$("quick").innerHTML=all.map(k=>`<a href="${k}.html"><b>${TOOLS[k][1]}</b>${TOOLS[k][0]}</a>`).join("");
+renderQuick();
 const rec=(Array.isArray(log.r)?log.r:[]).filter(x=>x&&TOOLS[x.k]);
-$("recent").innerHTML=rec.length?rec.map(x=>`<a class="line" href="${x.k}.html"><span>${TOOLS[x.k][0]}</span><small>${new Date(Number(x.at)).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></a>`).join(""):"<p>Open a tool and it will show here.</p>";
+$("recent").innerHTML=rec.length?rec.map(x=>`<a class="line" href="${x.k}.html"><span>${EX[x.k][0]} ${TOOLS[x.k][0]}</span><small>${new Date(Number(x.at)).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></a>`).join(""):"<p>Open any tool and it will show here.</p>";
 chart();
-bars("bytool",all.map(k=>[TOOLS[k][1],n(k)]))}
+bars("bytool",all.map(k=>[EX[k][0]+" "+TOOLS[k][0],n(k)]))}
+$("dsearch").oninput=renderQuick;
 let days=7;
-function chart(){const v=[...Array(days)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-days+1+i);return Number(log.d[day(d)])||0}),max=Math.max(1,...v),pts=v.map((y,i)=>`${i*600/(days-1)},${175-y/max*155}`).join(" ");
-$("chart").innerHTML=`<polygon points="0,180 ${pts} 600,180" fill="#96e52b33"/><polyline points="${pts}" fill="none" stroke="#4f9a0b" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+function chart(){const v=[...Array(days)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-days+1+i);return Number(log.d[day(d)])||0}),max=Math.max(1,...v),pts=v.map((y,i)=>`${i*600/(days-1)},${168-y/max*140}`);
+const dots=v.map((y,i)=>`<circle cx="${i*600/(days-1)}" cy="${168-y/max*140}" r="4" fill="#8b35e8"/>`).join("");
+$("chart").innerHTML=`<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b5bfd" stop-opacity=".35"/><stop offset="100%" stop-color="#8b35e8" stop-opacity=".02"/></linearGradient></defs><line x1="0" y1="28" x2="600" y2="28" stroke="#8883" stroke-dasharray="4"/><line x1="0" y1="98" x2="600" y2="98" stroke="#8883" stroke-dasharray="4"/><line x1="0" y1="168" x2="600" y2="168" stroke="#8883"/><polygon points="0,168 ${pts.join(" ")} 600,168" fill="url(#dg)"/><polyline points="${pts.join(" ")}" fill="none" stroke="#3b5bfd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${days<=14?dots:""}`;
 const sum=v.reduce((a,b)=>a+b,0);$("cl").textContent=`${sum} visits in the last ${days} days. Busiest day: ${Math.max(...v)}.`;$("chart").setAttribute("aria-label",$("cl").textContent)}
 [...$("range").children].forEach(b=>b.onclick=()=>{days=+b.dataset.r;[...$("range").children].forEach(x=>x.classList.toggle("sel",x===b));chart()});
 $("dclear").onclick=()=>{log={t:{},d:{}};store();dash()};
