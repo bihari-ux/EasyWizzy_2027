@@ -132,3 +132,12 @@ html,body{overflow-x:hidden}.grid,.two,.split,.dash>div,.panel,.card{min-width:0
 .backbtn svg{transition:transform .2s;flex-shrink:0}
 .backbtn:hover svg{transform:translateX(-3px)}
 @media print{body.cv .backbar{display:none!important}}
+.rnstage{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:22px 14px;margin:14px 0 6px;border-radius:16px;background:var(--soft);border:1px solid var(--line);perspective:700px;min-height:112px}
+.rdie{display:grid;place-items:center;min-width:74px;height:74px;padding:0 12px;border-radius:18px;background:linear-gradient(145deg,#fff,#eef0ff);color:#14153a;border:2px solid #d5dafc;box-shadow:0 8px 0 #c6ccf7,0 14px 24px #3b5bfd2b,inset 0 2px 0 #fff;font-size:28px;font-weight:800;letter-spacing:-.02em;cursor:pointer;user-select:none;transition:transform .15s}
+.rdie:hover{transform:translateY(-2px);border-color:var(--violet)}
+.rdie:active{transform:translateY(3px);box-shadow:0 4px 0 #c6ccf7,0 6px 12px #3b5bfd22}
+.rdie.roll{animation:rnSpin .48s cubic-bezier(.22,1.2,.36,1)}
+.night .rdie{background:linear-gradient(145deg,#262952,#1a1c3b);color:#fff;border-color:#444885;box-shadow:0 8px 0 #101126,0 14px 24px #0006,inset 0 2px 0 #ffffff1f}
+.rnhint{font-size:12.5px;color:var(--mute);text-align:center;margin-bottom:8px}
+@keyframes rnSpin{0%{transform:rotate(0deg) scale(1)}35%{transform:rotate(190deg) rotateX(180deg) scale(1.14)}70%{transform:rotate(330deg) rotateY(160deg) scale(1.06)}100%{transform:rotate(360deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.rdie.roll{animation:none}}

@@ -527,16 +527,24 @@ const lo=(18.5*hm*hm).toFixed(1),hi=(24.9*hm*hm).toFixed(1);
 say("bmsg",`BMI: ${bmi.toFixed(1)} (${cat}). Healthy weight for your height: ${lo} – ${hi} kg.`,bmi<18.5||bmi>=25)}
 ["bmu","bmwm","bmcm","bmft","bmin"].forEach(i=>$(i).oninput=$(i).onchange=bmiCalc);bmiCalc();
 
-let lastRn="";
-function randNum(){const min=Math.ceil(+$("rnmin").value),max=Math.floor(+$("rnmax").value),qty=parseInt($("rnqty").value,10),uniq=$("rnuniq").value==="1";
+let lastRn="",rnTimer=null;
+function showDice(vals,spin){const box=$("rndice");box.innerHTML="";
+vals.slice(0,6).forEach((v,idx)=>{const b=document.createElement("button");b.type="button";b.className="rdie"+(spin?" roll":"");
+b.style.animationDelay=(idx*45)+"ms";b.setAttribute("aria-label","Roll dice again");b.textContent=v;b.onclick=()=>randNum(true);box.append(b)});
+if(vals.length>6){const s=document.createElement("span");s.className="rnhint";s.style.width="100%";s.textContent=`Showing first 6 of ${vals.length} numbers below`;box.append(s)}}
+function randNum(spin){clearTimeout(rnTimer);const min=Math.ceil(+$("rnmin").value),max=Math.floor(+$("rnmax").value),qty=parseInt($("rnqty").value,10),uniq=$("rnuniq").value==="1";
 if(!(Number.isFinite(min)&&Number.isFinite(max)&&min<=max))return say("rnmsg","Minimum must be less than or equal to maximum.",true);
 const span=max-min+1;if(!(Number.isInteger(qty)&&qty>=1&&qty<=100))return say("rnmsg","Choose between 1 and 100 numbers.",true);
 if(uniq&&qty>span)return say("rnmsg",`Only ${span} unique numbers exist between ${min} and ${max}.`,true);
 if(span>0xffffffff)return say("rnmsg","Range is too large.",true);
 const pick=()=>{const lim=2**32-2**32%span,a=new Uint32Array(1);while(true){crypto.getRandomValues(a);if(a[0]<lim)return min+(a[0]%span)}};
 const out=[],used=new Set();while(out.length<qty){const v=pick();if(uniq){if(used.has(v))continue;used.add(v)}out.push(v)}
-lastRn=out.join(", ");say("rnmsg","Result: "+lastRn)}
-$("rngo").onclick=randNum;$("rncopy").onclick=()=>copy(lastRn,"rnmsg");randNum();
+lastRn=out.join(", ");
+if(spin){const fake=out.slice(0,6).map(()=>pick());showDice(fake,true);
+rnTimer=setTimeout(()=>{[...$("rndice").querySelectorAll(".rdie")].forEach((d,i)=>d.textContent=out[i]);say("rnmsg","Rolled: "+lastRn)},220)}
+else{showDice(out,false);say("rnmsg","Result: "+lastRn)}}
+[...$("rnpre").children].forEach(b=>b.onclick=()=>{$("rnmin").value=b.dataset.min;$("rnmax").value=b.dataset.max;[...$("rnpre").children].forEach(x=>x.classList.toggle("sel",x===b));randNum(true)});
+$("rngo").onclick=()=>randNum(true);$("rncopy").onclick=()=>copy(lastRn,"rnmsg");randNum(false);
 
 document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const a=b.dataset.u,t=$("urin").value;
 if(a==="clear"){$("urin").value=$("urout").value="";return say("urmsg","Cleared.")}
