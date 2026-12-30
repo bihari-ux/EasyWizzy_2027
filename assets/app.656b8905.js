@@ -63,8 +63,8 @@ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-
 $("extra").hidden=!tool;
 if(tool){$("how").textContent=tool[4];$("faq").innerHTML=tool[5].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");$("rel").innerHTML=keys.filter(x=>x!==k&&TOOLS[x][2]===tool[2]).concat(keys.filter(x=>x!==k&&TOOLS[x][2]!==tool[2])).slice(0,3).map(card).join("")}
 if(page||!known){$("pt").textContent=page?page[0]:"404: page not found";$("pb").textContent=page?page[1]:"This address does not exist. Use the menu to go back."}
-const title=tool?tool[0]:page?page[0]:k==="home"?"Free Online Tools by Bihari Babu":k==="dash"?"Dashboard":k==="pdftools"?"PDF Tools":known?k[0].toUpperCase()+k.slice(1):"Page not found";
-document.title=title+" | ToolMitra";
+const title=tool?tool[0]:page?page[0]:k==="dash"?"Dashboard":k==="pdftools"?"PDF Tools":known?k[0].toUpperCase()+k.slice(1):"Page not found";
+document.title=k==="home"?"ToolMitra | Free Online Tools by Bihari Babu":title+" | ToolMitra";
 document.querySelector('meta[name=description]').content=tool?tool[3]:"Free online tools from ToolMitra.";
 if(tool)track(k);if(k!=="smile")stopCam();document.body.classList.toggle("cv",k==="resume");if(PDF[k])openPdf(k);if(k!=="video")$("vv").pause();if(k==="dash")dash();scrollTo(0,0)}
 const day=d=>d.toLocaleDateString("en-CA");
