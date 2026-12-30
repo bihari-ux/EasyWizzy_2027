@@ -1,0 +1,342 @@
+
+"use strict";
+const EMAIL="hello@example.com"; // change to your address
+const $=id=>document.getElementById(id);
+const say=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle("err",!!bad)};
+const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const copy=(t,id)=>{if(!t)return say(id,"Nothing to copy yet.",true);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say(id,"Copied."),()=>say(id,"Copy was blocked. Select the text and copy it.",true))};
+
+const TOOLS={
+qr:["QR Code Generator","QR","Utilities","Create QR codes for links and text.","Enter text, pick colors and size, then download the PNG.",[["Do codes expire?","No. The text is stored in the code itself."],["Which colors scan best?","A dark foreground on a light background."]]],
+image:["Image Compressor","IMG","Images","Reduce image file size in your browser.","Choose an image, adjust quality, compare sizes and download.",[["Why did my file get bigger?","It was already well compressed. Lower the quality or keep the original."],["Is animation kept?","No. Only a single frame is saved."]]],
+json:["JSON Formatter","{ }","Developer","Format, minify and validate JSON.","Paste JSON, then choose Format, Minify or Validate.",[["Is my data sent anywhere?","No. It is processed on your device."],["Are very large numbers safe?","Integers above 9007199254740991 can lose precision."]]],
+unit:["Unit Converter","⇄","Calculators","Convert length, weight and temperature.","Pick a measure and units, then type a value.",[["Which pound is used?","The international pound, 0.45359237 kg."],["Is temperature supported?","Yes: Celsius, Fahrenheit and Kelvin."]]]};
+Object.assign(TOOLS,{
+words:["Word Counter","Aa","Writing","Count words and characters.","Type or paste text. Counts update as you type.",[["How is reading time estimated?","At about 200 words per minute."]]],
+pass:["Password Generator","***","Security","Create strong random passwords.","Choose a length, generate and copy.",[["Is it saved?","No. ToolMitra does not store it."]]],
+emi:["EMI Calculator","₹","Finance","Work out monthly loan payments.","Enter the amount, yearly rate and months.",[["Are fees included?","No. Ask your lender about fees and taxes."]]],
+age:["Age Calculator","Age","Calculators","Find your exact age.","Choose your date of birth.",[["Which date is used?","Today on your device."]]]});
+Object.assign(TOOLS,{
+photo:["Form Photo Resizer","📷","Images","Resize photos to exact pixels and KB.","Choose a photo, enter the form’s limits and resize. Edges are cropped from the center to fit.",[["Will the form accept it?","Check the form’s rules for size, format and background."]]],
+gst:["GST Calculator","GST","Finance","Add or remove GST from an amount.","Enter the amount and the rate on your invoice.",[["Which rate applies?","It depends on the item. Check the official GST rate list."]]],
+percent:["Percentage Calculator","%","Calculators","Find percentages and changes.","Choose a question and enter A and B.",[["Can values be negative?","Yes."]]]});
+const PDF={
+compress:["PDF Compressor","⇩","Reduce PDF size for form uploads.","Add a PDF, type the size limit and create the file. Check that the text is readable.",["target"]],
+img2pdf:["Image to PDF","IMG→","Turn JPG, PNG and WebP images into one PDF.","Add images, arrange their order and create the PDF.",["size"]],
+merge:["Merge PDF","+","Join several PDFs into one.","Add two or more PDFs, arrange them and create the file.",[]],
+split:["Split PDF","✂","Extract selected pages into a new PDF.","Add a PDF and type the pages you want to keep.",["pages"]],
+remove:["Remove PDF Pages","−","Delete pages you do not need.","Add a PDF and type the pages to delete.",["pages"]],
+rotate:["Rotate PDF","↻","Turn all or selected pages.","Add a PDF, choose the angle and pages. Leave pages empty for all.",["pages","angle"]],
+pagenum:["Add Page Numbers","1·2","Number every page of a PDF.","Add a PDF and create the numbered copy.",[]],
+watermark:["Watermark PDF","W","Stamp text across every page.","Add a PDF, type your text and create the file.",["text"]],
+pdf2jpg:["PDF to JPG","→JPG","Save PDF pages as JPG images.","Add a PDF. Leave pages empty for all, up to 30 pages at a time.",["pages"]]};
+for(const [k,v] of Object.entries(PDF))TOOLS[k]=[v[0],v[1],"PDF",v[2],v[3],[["Are my files uploaded?","No. They are processed in your browser."],["Do locked PDFs work?","No. Password-protected files are not supported."]]];
+Object.assign(TOOLS,{
+video:["Video Screenshot","▶","Video","Get screenshots from a short video.","Choose a video up to 15 seconds, then capture one frame or capture automatically.",[["Which videos work?","MP4 or WebM files your browser can play. Some phone formats may not open."]]],
+imgconv:["Image Converter","⇆","Images","Convert images to JPG, PNG or WebP.","Choose an image and a format, then convert.",[["What happens to transparency?","JPG gets a white background."]]],
+case:["Text Case Converter","aA","Writing","Change text to upper, lower or title case.","Paste text and choose a style.",[["Does Hindi change?","No. Hindi has no capital letters."]]]});
+TOOLS.translate=["Translator","अ A","Writing","Translate Hindi, English and Bhojpuri text.","Choose languages, type your text and open the translation.",[["Is the translation done here?","No. It opens on Google Translate."],["Is it always accurate?","No. Check important text with a fluent speaker."]]];
+Object.assign(TOOLS,{
+resume:["Resume Maker","CV","Writing","Make a simple resume and save it as PDF.","Fill in your details and use Print or save as PDF.",[["Are my details stored?","No. They are cleared when you reload."]]],
+sip:["SIP Calculator","SIP","Finance","Estimate SIP returns.","Enter the monthly amount, assumed return and years.",[["Are taxes and fees included?","No."]]]});
+TOOLS.smile=["Smile Frame","☺","Images","Take a photo, get a smile score and a frame.","Open the camera or choose a photo, pick a frame and download.",[["Is the smile score exact?","No. It is a software estimate of a happy expression."],["Can a photo show someone’s nature?","No. The words are random compliments for fun."]]];
+TOOLS.sign=["Signature Maker","✍","Images","Draw your signature and download it.","Sign in the box, then download JPG or PNG.",[["Can I set an exact KB or pixel size?","Download it, then use Form Photo Resizer. It crops to fit, so check the preview."]]];
+const EX={smile:["📸","Say cheese!",320,"pop"],qr:["🔳","Scan and go",225,"spin"],image:["🗜️","Same photo, smaller size",160,"squeeze"],json:["🧩","Tidy your code",215,"shake"],unit:["📏","Metres to miles",190,"swing"],words:["📝","Every word counts",245,"write"],pass:["🔐","Lock it strong",355,"shake"],emi:["🏦","Plan your loan",30,"bounce"],age:["🎂","How old today?",335,"swing"],photo:["🪪","Form ready photo",175,"pop"],gst:["🧾","Tax in a tap",42,"write"],percent:["💯","Quick maths",265,"spin"],compress:["📦","Fit the upload limit",10,"squeeze"],img2pdf:["🖼️","Photos become pages",290,"pop"],merge:["🔗","Many files, one PDF",200,"slide"],split:["✂️","Keep the pages you need",348,"swing"],remove:["🗑️","Drop extra pages",0,"shake"],rotate:["🔄","Turn it upright",140,"spin"],pagenum:["🔢","Number every page",230,"bounce"],watermark:["💧","Mark it yours",205,"bounce"],pdf2jpg:["🌄","Pages become pictures",25,"slide"],video:["🎬","Catch the best frame",275,"pop"],imgconv:["🔁","JPG, PNG or WebP",120,"spin"],case:["🔠","Fix capitals fast",255,"bounce"],translate:["🌐","Hindi, English, Bhojpuri",195,"spin"],resume:["💼","Get job ready",220,"swing"],sip:["📈","Watch savings grow",135,"rise"],sign:["✍️","Sign on screen",235,"write"]};
+const card=k=>{const t=TOOLS[k],x=EX[k];return `<a class="flip" href="${k}.html" style="--h:${x[2]}"><span class="inner"><span class="face front"><b class="a-${x[3]}">${x[0]}</b><strong>${t[0]}</strong><span>${t[3]}</span><em>Click to open</em></span><span class="face back"><b class="a-${x[3]}">${x[0]}</b><strong>${x[1]}</strong><em>Open ${t[0]}</em></span></span></a>`};
+const keys=["smile",...Object.keys(TOOLS).filter(k=>k!=="smile")];
+$("homeCards").innerHTML=$("allCards").innerHTML=keys.map(card).join("");
+$("pdfCards").innerHTML=Object.keys(PDF).map(card).join("");
+$("cats").innerHTML=[...new Set(keys.map(k=>TOOLS[k][2]))].map(c=>`<h2>${c}</h2><div class="grid">${keys.filter(k=>TOOLS[k][2]===c).map(card).join("")}</div>`).join("");
+$("search").oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;[...$("homeCards").children].forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);n+=!c.hidden});$("none").hidden=n>0};
+
+const PAGES={
+about:["About Us","ToolMitra offers free, simple online tools for users in India and around the world."],
+contact:["Contact Us","Fill in the form and your email app will open with the message ready to send."],
+privacy:["Privacy Policy","Your tool inputs and files are processed in your browser and are not uploaded by ToolMitra. The Translator is an exception: when you press translate, your text is sent to Google. The site loads fonts and QR, PDF and face-detection libraries from third-party networks, which receive standard request data such as your IP address. If you email us, we receive what you send. This policy must be updated before analytics or ads are added."],
+terms:["Terms and Conditions","Use these tools lawfully and at your own risk. They are provided as is, without warranty. You are responsible for the content you process and for keeping copies of your original files."],
+disclaimer:["Disclaimer","Check important results yourself. ToolMitra is not liable for losses arising from conversions, compressed files, QR codes or formatted data."]};
+
+function route(){
+const k=document.body.dataset.page,tool=TOOLS[k],page=PAGES[k];
+const known=tool||page||["home","tools","categories","dash","pdftools"].includes(k);
+document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+((page&&k!=="about"&&k!=="contact")||!known?"page":PDF[k]?"pdf":k)));
+$("extra").hidden=!tool;
+if(tool){$("how").textContent=tool[4];$("faq").innerHTML=tool[5].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");$("rel").innerHTML=keys.filter(x=>x!==k&&TOOLS[x][2]===tool[2]).concat(keys.filter(x=>x!==k&&TOOLS[x][2]!==tool[2])).slice(0,3).map(card).join("")}
+if(page||!known){$("pt").textContent=page?page[0]:"404: page not found";$("pb").textContent=page?page[1]:"This address does not exist. Use the menu to go back."}
+const title=tool?tool[0]:page?page[0]:k==="home"?"Free Online Tools by Bihari Babu":k==="dash"?"Dashboard":k==="pdftools"?"PDF Tools":known?k[0].toUpperCase()+k.slice(1):"Page not found";
+document.title=title+" | ToolMitra";
+document.querySelector('meta[name=description]').content=tool?tool[3]:"Free online tools from ToolMitra.";
+if(tool)track(k);if(k!=="smile")stopCam();document.body.classList.toggle("cv",k==="resume");if(PDF[k])openPdf(k);if(k!=="video")$("vv").pause();if(k==="dash")dash();scrollTo(0,0)}
+const day=d=>d.toLocaleDateString("en-CA");
+let log={t:{},d:{}};try{const v=JSON.parse(localStorage.getItem("tm"));if(v&&v.t&&v.d)log=v}catch(e){}
+function store(){try{localStorage.setItem("tm",JSON.stringify(log))}catch(e){}}
+function track(k){log.t[k]=(log.t[k]||0)+1;const d=day(new Date());log.d[d]=(log.d[d]||0)+1;log.r=[{k,at:Date.now()},...(Array.isArray(log.r)?log.r:[])].slice(0,5);store()}
+function bars(id,a){const max=Math.max(1,...a.map(x=>x[1]));$(id).innerHTML=a.map(x=>`<div><b>${x[1]}</b><i style="height:${x[1]/max*75}%"></i>${x[0]}</div>`).join("")}
+function dash(){const all=Object.keys(TOOLS),n=k=>Number(log.t[k])||0,total=all.reduce((s,k)=>s+n(k),0),top=[...all].sort((a,b)=>n(b)-n(a))[0];
+$("side").innerHTML='<a class="act" href="dash.html">Dashboard</a>'+all.map(k=>`<a href="${k}.html">${TOOLS[k][0]}</a>`).join("");
+$("d1").textContent=total;$("d2").textContent=Number(log.d[day(new Date())])||0;$("d3").textContent=total?TOOLS[top][0]:"None yet";$("d4").textContent=all.filter(n).length+"/"+all.length;
+const h=new Date().getHours();$("hi").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+$("quick").innerHTML=all.map(k=>`<a href="${k}.html"><b>${TOOLS[k][1]}</b>${TOOLS[k][0]}</a>`).join("");
+const rec=(Array.isArray(log.r)?log.r:[]).filter(x=>x&&TOOLS[x.k]);
+$("recent").innerHTML=rec.length?rec.map(x=>`<a class="line" href="${x.k}.html"><span>${TOOLS[x.k][0]}</span><small>${new Date(Number(x.at)).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</small></a>`).join(""):"<p>Open a tool and it will show here.</p>";
+chart();
+bars("bytool",all.map(k=>[TOOLS[k][1],n(k)]))}
+let days=7;
+function chart(){const v=[...Array(days)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-days+1+i);return Number(log.d[day(d)])||0}),max=Math.max(1,...v),pts=v.map((y,i)=>`${i*600/(days-1)},${175-y/max*155}`).join(" ");
+$("chart").innerHTML=`<polygon points="0,180 ${pts} 600,180" fill="#96e52b33"/><polyline points="${pts}" fill="none" stroke="#4f9a0b" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+const sum=v.reduce((a,b)=>a+b,0);$("cl").textContent=`${sum} visits in the last ${days} days. Busiest day: ${Math.max(...v)}.`;$("chart").setAttribute("aria-label",$("cl").textContent)}
+[...$("range").children].forEach(b=>b.onclick=()=>{days=+b.dataset.r;[...$("range").children].forEach(x=>x.classList.toggle("sel",x===b));chart()});
+$("dclear").onclick=()=>{log={t:{},d:{}};store();dash()};
+let mode="",list=[],pjob=0;
+function openPdf(k){mode=k;const img=k==="img2pdf";$("ph").textContent=PDF[k][0];$("pd").textContent=PDF[k][2];
+$("pf").accept=img?"image/jpeg,image/png,image/webp":"application/pdf,.pdf";$("pf").multiple=img||k==="merge";
+["size","pages","angle","text","target"].forEach(o=>$("o-"+o).hidden=!PDF[k][4].includes(o));$("prun").textContent=k==="pdf2jpg"?"Convert to JPG":"Create PDF";clearPdf()}
+function clearPdf(){pjob++;list=[];$("pf").value=$("pr").value="";$("prun").disabled=false;showList();say("pmsg","")}
+function showList(){$("pout").innerHTML="";$("plist").innerHTML="";list.forEach((f,i)=>{const row=document.createElement("div");row.className="line";const n=document.createElement("span");n.textContent=f.name;row.append(n);
+[["↑",-1,"Move up"],["↓",1,"Move down"],["✕",0,"Remove"]].forEach(([t,d,l])=>{const b=document.createElement("button");b.className="alt";b.textContent=t;b.setAttribute("aria-label",l);b.onclick=()=>{if(!d)list.splice(i,1);else if(list[i+d])[list[i],list[i+d]]=[list[i+d],list[i]];showList()};row.append(b)});$("plist").append(row)})}
+function addFiles(files){const img=mode==="img2pdf",ok=[...files].filter(f=>img?/^image\/(jpeg|png|webp)$/.test(f.type):/\.pdf$/i.test(f.name)||f.type==="application/pdf");
+const next=$("pf").multiple?list.concat(ok):ok.length?[ok[0]]:list;if(next.reduce((a,f)=>a+f.size,0)>100*1048576)return say("pmsg","Keep the total under 100 MB.",true);
+list=next;showList();say("pmsg",ok.length<files.length?"Some files were skipped because of their type.":"",ok.length<files.length)}
+$("pf").onchange=e=>{addFiles(e.target.files);e.target.value=""};$("pclear").onclick=clearPdf;
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};$("drop").ondragleave=()=>$("drop").classList.remove("over");$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");addFiles(e.dataTransfer.files)};
+function pages(text,n,all){if(!text.trim()){if(all)return[...Array(n).keys()];throw new Error("Type the page numbers.")}const out=new Set();for(const part of text.split(",")){const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/),a=m&&+m[1],b=m&&+(m[2]||m[1]);if(!m||a<1||b<a||b>n)throw new Error(`Use page numbers from 1 to ${n}, such as 1-3,5.`);for(let i=a;i<=b;i++)out.add(i-1)}return[...out]}
+function stamp(page,text,font,size,pos,extra){const L=PDFLib,a=(page.getRotation().angle%360+360)%360,c=page.getCropBox(),W=c.width,H=c.height,vw=a%180?H:W,vh=a%180?W:H,[u,v]=pos(vw,vh),[x,y]=a===90?[W-v,u]:a===180?[W-u,H-v]:a===270?[v,H-u]:[u,v];page.drawText(text,{x:c.x+x,y:c.y+y,size,font,rotate:L.degrees(a+(extra||0)),color:L.rgb(.4,.4,.45),opacity:extra?.3:1})}
+$("prun").onclick=async()=>{const me=++pjob,k=mode,files=[...list];$("pout").innerHTML="";
+if(!files.length||(k==="merge"&&files.length<2))return say("pmsg",k==="merge"?"Add at least two PDFs.":"Add a file first.",true);
+if(!window.PDFLib||((k==="pdf2jpg"||k==="compress")&&!window.pdfjsLib))return say("pmsg","The PDF library did not load. Check your connection and reload.",true);
+$("prun").disabled=true;say("pmsg","Working…");
+try{const {PDFDocument,StandardFonts}=PDFLib;
+if(k==="compress"){const max=+$("pkb").value*1024;if(!(max>=20480))throw new Error("Type a target of 20 KB or more.");if(files[0].size<=max){say("pmsg",`Your PDF is already ${kb(files[0].size)}, within the target.`);return}
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const doc=await pdfjsLib.getDocument({data:await files[0].arrayBuffer(),isEvalSupported:false}).promise;if(doc.numPages>30)throw new Error("Use a PDF of 30 pages or fewer.");
+for(const [scale,q] of [[2,.75],[1.6,.65],[1.3,.55],[1,.5],[.8,.4]]){const out=await PDFDocument.create();
+for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(scale,3000/Math.max(base.width,base.height))}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;if(me!==pjob)return;const im=await out.embedJpg(c.toDataURL("image/jpeg",q));out.addPage([base.width,base.height]).drawImage(im,{x:0,y:0,width:base.width,height:base.height})}
+const bytes=await out.save();if(me!==pjob)return;if(bytes.length<=max){save(new Blob([bytes],{type:"application/pdf"}),"toolmitra-compressed.pdf");say("pmsg",`Done. ${kb(files[0].size)} reduced to ${kb(bytes.length)}. Download started.`);return}}
+say("pmsg","Could not reach that size. Try a higher target or split the PDF.",true)}
+else if(k==="pdf2jpg"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const doc=await pdfjsLib.getDocument({data:await files[0].arrayBuffer(),isEvalSupported:false}).promise,sel=pages($("pr").value,doc.numPages,true);if(sel.length>30)throw new Error("Choose up to 30 pages at a time.");
+for(const i of sel){const pg=await doc.getPage(i+1),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(2,3000/Math.max(base.width,base.height))}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));if(me!==pjob)return;const b=document.createElement("button");b.textContent="Download page "+(i+1);b.onclick=()=>save(blob,`page-${i+1}.jpg`);$("pout").append(b)}
+say("pmsg","Your images are ready.")}else{
+let out=await PDFDocument.create();
+if(k==="img2pdf"){for(const f of files){const bmp=await createImageBitmap(f),sc=Math.min(1,3000/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas"),x=c.getContext("2d");c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);bmp.close();
+const im=await out.embedJpg(c.toDataURL("image/jpeg",.92));const fit=$("psize").value==="fit",land=im.width>im.height,W=fit?im.width*.75:land?841.89:595.28,H=fit?im.height*.75:land?595.28:841.89,m=fit?0:28,z=Math.min((W-2*m)/im.width,(H-2*m)/im.height);out.addPage([W,H]).drawImage(im,{x:(W-im.width*z)/2,y:(H-im.height*z)/2,width:im.width*z,height:im.height*z})}}
+else if(k==="merge"){for(const f of files){const src=await PDFDocument.load(await f.arrayBuffer());(await out.copyPages(src,src.getPageIndices())).forEach(x=>out.addPage(x))}}
+else{const src=await PDFDocument.load(await files[0].arrayBuffer()),n=src.getPageCount();
+if(k==="split"||k==="remove"){let sel=pages($("pr").value,n);if(k==="remove")sel=[...Array(n).keys()].filter(i=>!sel.includes(i));if(!sel.length)throw new Error("You cannot remove every page.");(await out.copyPages(src,sel)).forEach(x=>out.addPage(x))}
+else{out=src;const all=out.getPages(),font=await out.embedFont(StandardFonts.HelveticaBold);
+if(k==="rotate")pages($("pr").value,n,true).forEach(i=>all[i].setRotation(PDFLib.degrees((all[i].getRotation().angle+ +$("pa").value)%360)));
+if(k==="pagenum")all.forEach((pg,i)=>stamp(pg,String(i+1),font,11,w=>[w/2-4,22]));
+if(k==="watermark"){const t=$("pw").value.trim();if(!t)throw new Error("Type the watermark text.");try{font.encodeText(t)}catch(e){throw new Error("Use English letters and common symbols.")}
+all.forEach(pg=>{const c=pg.getCropBox(),size=Math.min(c.width,c.height)*.8/font.widthOfTextAtSize(t,1),half=font.widthOfTextAtSize(t,size)*.354;stamp(pg,t,font,size,(w,h)=>[w/2-half,h/2-half],45)})}}}
+const bytes=await out.save();if(me!==pjob)return;save(new Blob([bytes],{type:"application/pdf"}),`toolmitra-${k}.pdf`);say("pmsg",`Done. ${out.getPageCount()} pages, ${kb(bytes.length)}. Download started.`)}}
+catch(e){if(me===pjob)say("pmsg",/encrypt|password/i.test(e.message)?"This PDF is password-protected and is not supported.":/^(Type|Use|Choose|You)/.test(e.message)?e.message:"Could not process this file. It may be damaged.",true)}
+finally{if(me===pjob)$("prun").disabled=false}};
+let cam=null,camJob=0;
+function stopCam(){camJob++;if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;$("sv").srcObject=null;$("sv").hidden=$("ssnap").hidden=true;$("sopen").hidden=false}
+onhashchange=route;route();
+$("cf").onsubmit=e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent($("cs").value+" from "+$("cn").value)}&body=${encodeURIComponent($("cm").value)}`};
+
+$("cmail").textContent=EMAIL;$("cc").onclick=()=>copy(EMAIL,"cmsg");
+
+/* QR */
+const QT={URL:["Website URL"],Text:["Your text"],Email:["Email address","Message"],Phone:["Phone number"],SMS:["Phone number","Message"],WiFi:["Network name","Password (WPA)"]};
+let qtype="URL",matrix=null,logo=null;
+function payload(){const a=$("qt").value,b=$("qb").value,w=v=>v.replace(/([\\;,:"])/g,"\\$1");
+if(qtype==="Email")return `mailto:${a}?body=${encodeURIComponent(b)}`;
+if(qtype==="Phone")return "tel:"+a;
+if(qtype==="SMS")return `SMSTO:${a}:${b}`;
+if(qtype==="WiFi")return `WIFI:T:${b?"WPA":"nopass"};S:${w(a)};P:${w(b)};;`;
+return a}
+function drawQR(){
+const text=payload(),size=+$("qs").value,c=$("qc");$("qsv").textContent=size;
+c.hidden=true;$("qd").disabled=$("qsvg").disabled=true;
+if(!$("qt").value.trim())return say("qm","Type something to create your code.");
+if(!window.qrcode)return say("qm","The QR library did not load. Check your connection and reload.",true);
+try{
+qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+const q=qrcode(0,logo?"H":$("ec").value);q.addData(text,"Byte");q.make();
+const n=q.getModuleCount(),cell=Math.max(1,Math.floor(size/(n+8))),off=Math.floor((size-cell*n)/2),x=c.getContext("2d");
+c.width=c.height=size;x.fillStyle=$("bg").value;x.fillRect(0,0,size,size);x.fillStyle=$("fg").value;
+for(let r=0;r<n;r++)for(let i=0;i<n;i++)if(q.isDark(r,i))x.fillRect(off+i*cell,off+r*cell,cell,cell);
+if(logo){const b=size*.2,m=(size-b)/2;x.fillStyle="#fff";x.fillRect(m-6,m-6,b+12,b+12);x.drawImage(logo,m,m,b,b)}
+c.hidden=false;$("qd").disabled=$("qsvg").disabled=false;matrix=q;
+const lum=h=>[1,3,5].reduce((s,i,j)=>s+parseInt(h.slice(i,i+2),16)*[.299,.587,.114][j],0);
+const weak=lum($("bg").value)-lum($("fg").value)<100;
+say("qm",weak?"These colors may not scan. Use dark on light.":"QR code ready.",weak);
+}catch(e){say("qm","That text is too long for a QR code. Shorten it.",true)}}
+["qt","fg","bg","qs"].forEach(i=>$(i).oninput=drawQR);
+$("qd").onclick=()=>$("qc").toBlob(b=>save(b,"toolmitra-qr.png"));
+$("qcopy").onclick=()=>copy($("qt").value&&payload(),"qm");
+
+/* Image */
+let file=null,out=null,run=0;
+const kb=n=>n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+function resetImg(msg,bad){run++;file=out=null;$("if").value="";$("ip").hidden=true;$("ip").removeAttribute("src");$("id").disabled=true;say("im",msg||"No image selected.",bad)}
+async function compress(){
+if(!file)return;const me=++run,f=file;$("id").disabled=true;say("im","Compressing…");
+try{
+const bmp=await createImageBitmap(f);
+if(bmp.width*bmp.height>4e7){bmp.close();return resetImg("This image is over 40 megapixels. Choose a smaller one.",true)}
+const c=document.createElement("canvas"),x=c.getContext("2d"),type=$("it").value;c.width=bmp.width;c.height=bmp.height;
+if(type==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}
+x.drawImage(bmp,0,0);bmp.close();
+const b=await new Promise(r=>c.toBlob(r,type,$("iq").value/100));
+if(me!==run)return;if(!b)throw 0;
+out=b;URL.revokeObjectURL($("ip").src);$("ip").src=URL.createObjectURL(b);$("ip").hidden=false;$("id").disabled=false;
+const p=(1-b.size/f.size)*100;
+say("im",`Original ${kb(f.size)}, new ${kb(b.size)}. ${p>=0?p.toFixed(1)+"% smaller":(-p).toFixed(1)+"% larger: lower the quality"}.`,p<0);
+}catch(e){if(me===run)resetImg("This image could not be read. Try another file.",true)}}
+$("if").onchange=e=>{const f=e.target.files[0];if(!f)return;
+if(!/^image\/(jpeg|png|webp)$/.test(f.type))return resetImg("Choose a JPG, PNG or WebP file.",true);
+if(f.size>25*1048576)return resetImg("The file is over 25 MB. Choose a smaller one.",true);
+file=f;compress()};
+$("iq").oninput=()=>$("iqv").textContent=$("iq").value;
+$("iq").onchange=$("it").onchange=compress;
+$("ir").onclick=()=>resetImg();
+$("id").onclick=()=>out&&save(out,file.name.replace(/\.\w+$/,"")+"-compressed."+(out.type.split("/")[1]));
+
+/* JSON */
+document.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{
+const a=b.dataset.j,t=$("jt").value;
+if(a==="clear"){$("jt").value="";return say("jm","Editor cleared.")}
+if(a==="copy")return copy(t,"jm");
+let data;
+try{data=JSON.parse(t)}catch(e){
+const m=e.message.match(/position (\d+)/);let where="";
+if(m){const before=t.slice(0,+m[1]).split("\n");where=` (line ${before.length}, column ${before.pop().length+1})`}
+return say("jm","Invalid JSON"+where+": "+e.message,true)}
+if(a==="format")$("jt").value=JSON.stringify(data,null,2);
+if(a==="min")$("jt").value=JSON.stringify(data);
+if(a==="save")save(new Blob([t],{type:"application/json"}),"toolmitra.json");
+say("jm",a==="save"?"Download started.":"Valid JSON.")});
+
+/* Units: factor to base unit (meter, kilogram) */
+const U={Length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},
+Weight:{Kilogram:1,Gram:.001,Milligram:1e-6,Pound:.45359237,Ounce:.028349523125},
+Temperature:{Celsius:1,Fahrenheit:1,Kelvin:1}};
+function convert(){
+const cat=$("uc").value,v=parseFloat($("ua").value),f=$("uf").value,t=$("ut").value;say("um","");$("ub").value="";
+if(!Number.isFinite(v))return say("um","Enter a number.",true);
+let r;
+if(cat==="Temperature"){
+const c=f==="Fahrenheit"?(v-32)*5/9:f==="Kelvin"?v-273.15:v;
+if(c<-273.15-1e-9)return say("um","That is below absolute zero.",true);
+r=t==="Fahrenheit"?c*9/5+32:t==="Kelvin"?c+273.15:c}
+else r=v*U[cat][f]/U[cat][t];
+$("ub").value=Number(r.toPrecision(12))}
+function units(){const list=Object.keys(U[$("uc").value]);$("uf").innerHTML=$("ut").innerHTML=list.map(n=>`<option>${n}</option>`).join("");$("ut").selectedIndex=1;convert()}
+$("uc").onchange=units;$("ua").oninput=$("uf").onchange=$("ut").onchange=convert;
+$("us").onclick=()=>{[$("uf").value,$("ut").value]=[$("ut").value,$("uf").value];convert()};
+$("ur").onclick=()=>{$("uc").selectedIndex=0;$("ua").value=1;units()};
+units();
+
+let hc="All";
+function homeFilter(){const q=$("search").value.trim().toLowerCase();let n=0;[...$("homeCards").children].forEach((c,i)=>{const cat=TOOLS[keys[i]][2];c.hidden=!(c.textContent.toLowerCase()+cat.toLowerCase()).includes(q)||(hc!=="All"&&cat!==hc);n+=!c.hidden});$("none").hidden=n>0}
+const COL={PDF:"#e5484d",Images:"#0a8f6a",Finance:"#c77700",Writing:"#2563eb",Calculators:"#0891b2"};
+[...$("homeCards").children].forEach((c,i)=>{const v=COL[TOOLS[keys[i]][2]];if(v)c.style.setProperty("--c",v)});
+["All",...new Set(keys.map(k=>TOOLS[k][2]))].forEach(n=>{const b=document.createElement("button");b.className="alt"+(n===hc?" sel":"");b.textContent=n;b.onclick=()=>{hc=n;[...$("hcat").children].forEach(x=>x.classList.toggle("sel",x===b));homeFilter()};$("hcat").append(b)});
+$("search").oninput=homeFilter;
+
+const pad=$("pad"),pd=pad.getContext("2d");let last=null,inked=false;
+const at=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]};
+function line(a,b){pd.strokeStyle=$("ink").value;pd.lineWidth=+$("pen").value;pd.lineCap=pd.lineJoin="round";pd.beginPath();pd.moveTo(...a);pd.lineTo(...b);pd.stroke();inked=true}
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);last=at(e);line(last,[last[0]+.1,last[1]])};
+pad.onpointermove=e=>{if(!last)return;const p=at(e);line(last,p);last=p};
+pad.onpointerup=pad.onpointercancel=()=>last=null;
+$("sclr").onclick=()=>{pd.clearRect(0,0,pad.width,pad.height);inked=false;say("sgm","Sign inside the box.")};
+function sigSave(type){if(!inked)return say("sgm","Draw your signature first.",true);const c=document.createElement("canvas"),x=c.getContext("2d");c.width=pad.width;c.height=pad.height;if(type==="jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(pad,0,0);c.toBlob(b=>{save(b,"signature."+(type==="jpeg"?"jpg":"png"));say("sgm",`Download started: ${kb(b.size)}, 600 × 200 px.`)},"image/"+type,.9)}
+$("sjpg").onclick=()=>sigSave("jpeg");$("spng").onclick=()=>sigSave("png");
+
+const nv=document.querySelector("header nav");$("menu").onclick=()=>$("menu").setAttribute("aria-expanded",nv.classList.toggle("open"));
+nv.addEventListener("click",e=>{if(e.target.closest("a")){nv.classList.remove("open");$("menu").setAttribute("aria-expanded",false)}});
+
+const WORDS=["Your smile can brighten someone’s day.","You bring warmth wherever you go.","Keep shining, the world needs your light.","A kind heart looks good on you.","Today is lucky to have you in it.","Stay cheerful, good things are coming."];
+const FR=[["#3b5bfd","#8b35e8"],["#8a6418","#e8c35a"],["#14532d","#4caf6a"],["#c2255c","#ff8fab"]];
+let pic=null,score=null,word=WORDS[0],sjob=0,faceReady=null;
+function loadFace(){if(!faceReady)faceReady=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js";e.onload=ok;e.onerror=no;document.head.append(e)}).then(()=>{const u="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/";return Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(u),faceapi.nets.faceExpressionNet.loadFromUri(u)])}).catch(e=>{faceReady=null;throw e});return faceReady}
+function frame(){if(!pic)return;const c=$("sc"),x=c.getContext("2d"),col=FR[$("sfr").value],g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.fillStyle="#fff";x.fillRect(45,45,990,1260);const k=Math.min(930/pic.width,930/pic.height);x.fillStyle="#f1f1f6";x.fillRect(75,75,930,930);x.drawImage(pic,75+(930-pic.width*k)/2,75+(930-pic.height*k)/2,pic.width*k,pic.height*k);
+x.textAlign="center";x.fillStyle=col[0];x.font="bold 60px system-ui";x.fillText($("sn").value.trim()||"Lovely moment",540,1095,900);x.font="bold 44px system-ui";x.fillText(score===null?"Keep smiling ☺":`Smile score: ${score}%`,540,1170,900);x.fillStyle="#333";x.font="36px system-ui";x.fillText(word,540,1245,910);c.hidden=false;$("ssave").hidden=true;$("sd").disabled=$("swords").disabled=false}
+async function usePic(src){const me=++sjob;pic=src;score=null;word=WORDS[Math.floor(Math.random()*WORDS.length)];frame();say("sm2","Checking your smile…");
+try{await loadFace();const r=await faceapi.detectSingleFace(src,new faceapi.TinyFaceDetectorOptions()).withFaceExpressions();if(me!==sjob)return;if(r)score=Math.round(r.expressions.happy*100);frame();say("sm2",r?"Your photo is ready.":"No face found, so there is no score. Try a clear front-facing photo.",!r)}catch(e){if(me===sjob)say("sm2","Smile check could not load. You can still download the framed photo.",true)}}
+function canvasFrom(el,w,h){const k=Math.min(1,1600/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(el,0,0,c.width,c.height);return c}
+$("sopen").onclick=async()=>{stopCam();const me=camJob;try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});if(me!==camJob){st.getTracks().forEach(t=>t.stop());return}cam=st;$("sv").srcObject=st;$("sv").hidden=$("ssnap").hidden=false;$("sopen").hidden=true}catch(e){const why=!window.isSecureContext||!navigator.mediaDevices?"The live camera needs an HTTPS website or localhost.":e.name==="NotAllowedError"?"Camera permission is blocked. Allow it in your browser settings.":e.name==="NotFoundError"?"No camera was found.":"The live camera could not start. Close other apps using it.";say("sm2",why+" You can use the Phone camera button instead.",true)}};
+$("ssnap").onclick=()=>{const v=$("sv");if(!v.videoWidth)return say("sm2","Camera is still starting. Try again.",true);const c=canvasFrom(v,v.videoWidth,v.videoHeight);stopCam();usePic(c)};
+$("sf").onchange=$("sphone").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;stopCam();try{const b=await createImageBitmap(f);usePic(canvasFrom(b,b.width,b.height));b.close()}catch(err){say("sm2","This photo could not be read.",true)}};
+$("sfr").onchange=$("sn").oninput=frame;
+$("swords").onclick=()=>{word=WORDS[(WORDS.indexOf(word)+1)%WORDS.length];frame()};
+$("sd").onclick=()=>{$("simg").src=$("sc").toDataURL("image/png");$("ssave").hidden=false;$("sc").toBlob(b=>save(b,"toolmitra-smile.png"))};
+
+$("yr").textContent=Math.max(2027,new Date().getFullYear());$("totop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+function resume(){const sh=$("rsheet");sh.innerHTML="";const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;sh.append(e)};add("h2",$("rName").value||"Your name");add("p",$("rRole").value);add("p",$("rContact").value);
+["Summary","Experience","Education","Skills"].forEach(n=>{const v=$("r"+n).value.trim();if(v){add("h3",n);add("p",v)}})}
+["Name","Role","Contact","Summary","Experience","Education","Skills"].forEach(n=>$("r"+n).oninput=resume);resume();$("rprint").onclick=()=>window.print();
+function sip(){const P=+$("sm").value,i=+$("sr").value/1200,y=+$("sy").value,n=y*12;if(!(P>0&&i>=0&&i<=.05&&Number.isInteger(n)&&n>0&&y<=50))return say("smsg","Enter an amount, a return from 0 to 60% and up to 50 years.",true);
+const v=i?P*(Math.pow(1+i,n)-1)/i*(1+i):P*n;say("smsg",`Invested ${rs(Math.round(P*n))}, estimated returns ${rs(Math.round(v-P*n))}, total ${rs(Math.round(v))}.`)}
+$("sm").oninput=$("sr").oninput=$("sy").oninput=sip;
+
+$("tt").value="en";
+$("tgo").onclick=()=>{const t=$("tx").value.trim();if(!t)return say("trm","Type some text first.",true);if($("ts").value===$("tt").value)return say("trm","Choose two different languages.",true);say("trm","Opening Google Translate…");window.open("https://translate.google.com/?"+new URLSearchParams({sl:$("ts").value,tl:$("tt").value,text:t,op:"translate"}),"_blank","noopener,noreferrer")};
+$("tsw").onclick=()=>{if($("ts").value==="auto")return say("trm","Choose a source language before swapping.",true);[$("ts").value,$("tt").value]=[$("tt").value,$("ts").value]};
+
+const MAXSEC=15,vv=$("vv");let vjob=0,vname="video";
+function vclear(msg,bad){vjob++;vv.pause();URL.revokeObjectURL(vv.src);vv.removeAttribute("src");vv.load();vv.hidden=true;$("vshots").innerHTML="";$("vf").value="";$("vnow").disabled=$("vauto").disabled=true;say("vm",msg||"",bad)}
+$("vf").onchange=e=>{const f=e.target.files[0];if(!f)return;vclear();if(f.size>200*1048576)return say("vm","Choose a video under 200 MB.",true);vname=f.name.replace(/\.\w+$/,"");vv.src=URL.createObjectURL(f);vv.hidden=false;say("vm","Loading video…")};
+vv.onloadeddata=()=>{if(!(vv.duration<=MAXSEC+.5))return vclear(`Choose a video of ${MAXSEC} seconds or less.`,true);if(!vv.videoWidth)return vclear("No picture found in this file.",true);$("vnow").disabled=$("vauto").disabled=false;say("vm",`Ready: ${vv.duration.toFixed(1)} seconds.`)};
+vv.onerror=()=>{if(vv.getAttribute("src"))vclear("This browser cannot play that video. Try an MP4 (H.264).",true)};
+async function shot(me){const c=document.createElement("canvas"),t=vv.currentTime.toFixed(1);c.width=vv.videoWidth;c.height=vv.videoHeight;c.getContext("2d").drawImage(vv,0,0);const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(me!==vjob||!blob)return;
+const box=document.createElement("div"),img=new Image(),b=document.createElement("button");img.src=c.toDataURL("image/jpeg",.7);img.alt=`Frame at ${t} seconds`;b.textContent=`Download ${t}s`;b.onclick=()=>save(blob,`${vname}-${t}s.png`);box.append(img,b);$("vshots").append(box)}
+function seek(t){return new Promise((ok,no)=>{if(Math.abs(vv.currentTime-t)<.01&&!vv.seeking)return ok();const end=()=>{clearTimeout(timer);ok()},timer=setTimeout(()=>{vv.removeEventListener("seeked",end);no()},5000);vv.addEventListener("seeked",end,{once:true});vv.currentTime=t})}
+$("vnow").onclick=()=>{shot(vjob);say("vm","Screenshot added below.")};
+$("vauto").onclick=async()=>{const me=++vjob,step=+$("vs").value;vv.pause();$("vshots").innerHTML="";$("vnow").disabled=$("vauto").disabled=true;say("vm","Capturing…");
+try{for(let t=0;t<Math.min(vv.duration,MAXSEC)-.05;t+=step){await seek(t);if(me!==vjob)return;await shot(me)}if(me===vjob)say("vm",`${$("vshots").children.length} screenshots ready.`)}catch(e){if(me===vjob)say("vm","Capture stopped. Try capturing one frame at a time.",true)}
+if(me===vjob)$("vnow").disabled=$("vauto").disabled=false};
+$("vclear").onclick=()=>vclear();
+
+$("cgo").onclick=async()=>{const f=$("cf1").files[0],type=$("ct").value;if(!f)return say("cmg","Choose an image first.",true);
+try{const bmp=await createImageBitmap(f),c=document.createElement("canvas"),x=c.getContext("2d");c.width=bmp.width;c.height=bmp.height;if(type==="jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(bmp,0,0);bmp.close();const b=await new Promise(r=>c.toBlob(r,"image/"+type,.92));if(!b)throw 0;save(b,f.name.replace(/\.\w+$/,"")+"."+(b.type.split("/")[1]));say("cmg","Download started.")}catch(e){say("cmg","This image could not be converted.",true)}};
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const t=$("tc").value,c=b.dataset.c;$("tc").value=c==="up"?t.toUpperCase():c==="low"?t.toLowerCase():t.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,l)=>a+l.toUpperCase())});
+$("tcopy").onclick=()=>copy($("tc").value,"tm");
+
+function night(on){document.body.classList.toggle("night",on);$("theme").textContent=on?"Light mode":"Dark mode";$("theme").setAttribute("aria-pressed",on)}
+try{night(localStorage.getItem("tm-night")==="1")}catch(e){}
+$("theme").onclick=()=>{const on=!document.body.classList.contains("night");night(on);try{localStorage.setItem("tm-night",on?"1":"0")}catch(e){}};
+
+const rs=v=>"₹"+v.toLocaleString("en-IN",{maximumFractionDigits:2});
+function gst(){const a=parseFloat($("ga").value),r=parseFloat($("gr").value);if(!(a>=0&&r>=0))return say("gmsg","Enter an amount and rate of 0 or more.",true);
+const base=$("gm").value==="add"?a:a/(1+r/100),tax=base*r/100;say("gmsg",`Before GST ${rs(base)}, GST ${rs(tax)} (CGST ${rs(tax/2)} + SGST ${rs(tax/2)} within a state), total ${rs(base+tax)}.`)}
+sip();$("ga").oninput=$("gr").oninput=$("gm").onchange=gst;gst();
+function pct(){const a=parseFloat($("xa").value),b=parseFloat($("xb").value),m=$("xm").value;
+const r=m==="of"?a*b/100:m==="is"?a/b*100:(b-a)/Math.abs(a)*100;
+if(!Number.isFinite(r))return say("xmsg",Number.isNaN(a)||Number.isNaN(b)?"Enter both numbers.":"Cannot divide by zero.",true);
+say("xmsg","Answer: "+Number(r.toFixed(4))+(m==="of"?"":"%"))}
+$("xa").oninput=$("xb").oninput=$("xm").onchange=pct;pct();
+
+let photo=null,job=0;
+function clearPhoto(){job++;photo=null;$("rd").disabled=true;$("rp").hidden=true}
+["rf","rw","rh","rk"].forEach(i=>$(i).oninput=clearPhoto);
+$("rg").onclick=async()=>{clearPhoto();const me=job,f=$("rf").files[0],w=+$("rw").value,h=+$("rh").value,max=+$("rk").value*1024;
+if(!f||!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>25*1048576)return say("rm","Choose a JPG, PNG or WebP under 25 MB.",true);
+if(!(Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w<=4000&&h<=4000&&max>0))return say("rm","Use whole pixel sizes from 1 to 4000 and a KB limit above 0.",true);
+try{const bmp=await createImageBitmap(f),c=document.createElement("canvas"),x=c.getContext("2d"),k=Math.max(w/bmp.width,h/bmp.height);c.width=w;c.height=h;x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(bmp,(w-bmp.width*k)/2,(h-bmp.height*k)/2,bmp.width*k,bmp.height*k);bmp.close();
+let blob=null;for(let q=95;q>=10;q-=5){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q/100));if(b.size<=max){blob=b;break}}
+if(me!==job)return;if(!blob)return say("rm","Cannot fit that KB limit. Use smaller pixel sizes or a higher limit.",true);
+photo=blob;URL.revokeObjectURL($("rp").src);$("rp").src=URL.createObjectURL(blob);$("rp").hidden=false;$("rd").disabled=false;say("rm",`Ready: ${w} × ${h} px, ${kb(blob.size)}.`)}catch(e){say("rm","This image could not be read. Try another file.",true)}};
+$("rd").onclick=()=>photo&&save(photo,"toolmitra-photo.jpg");
+
+Object.keys(QT).forEach(t=>{const b=document.createElement("button");b.className="alt"+(t===qtype?" sel":"");b.textContent=t;b.onclick=()=>{qtype=t;[...$("qtypes").children].forEach(x=>x.classList.toggle("sel",x===b));$("ql").textContent=QT[t][0];$("qbl").textContent=QT[t][1]||"";$("qbw").hidden=!QT[t][1];$("qt").value=$("qb").value="";$("qt").placeholder=t==="URL"?"https://example.com":"";drawQR()};$("qtypes").append(b)});
+[["Black","#000000"],["Navy","#14306b"],["Red","#9b1c1c"],["Purple","#5b21b6"],["Green","#14532d"]].forEach(p=>{const b=document.createElement("button");b.textContent=p[0];b.style.background=p[1];b.onclick=()=>{$("fg").value=p[1];$("bg").value="#ffffff";drawQR()};$("pre").append(b)});
+$("qb").oninput=$("ec").onchange=drawQR;
+$("qlogo").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f),c=document.createElement("canvas"),m=Math.min(b.width,b.height);c.width=c.height=300;c.getContext("2d").drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,300,300);b.close();logo=c;drawQR()}catch(err){say("qm","This image could not be read.",true)}};
+$("qlx").onclick=()=>{logo=null;$("qlogo").value="";drawQR()};
+$("qsvg").onclick=()=>{const n=matrix.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(matrix.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;save(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${$("qs").value}" height="${$("qs").value}" viewBox="0 0 ${n+8} ${n+8}"><rect width="100%" height="100%" fill="${$("bg").value}"/><path fill="${$("fg").value}" d="${d}"/>${logo?`<rect x="${(n+8)*.39}" y="${(n+8)*.39}" width="${(n+8)*.22}" height="${(n+8)*.22}" fill="#fff"/><image x="${(n+8)*.4}" y="${(n+8)*.4}" width="${(n+8)*.2}" height="${(n+8)*.2}" href="${logo.toDataURL()}"/>`:""}</svg>`],{type:"image/svg+xml"}),"toolmitra-qr.svg")};
+
+$("wt").oninput=()=>{const t=$("wt").value,w=t.trim()?t.trim().split(/\s+/).length:0;say("wm",`${w} words, ${[...t].length} characters, about ${Math.ceil(w/200)} min read`)};
+function pass(){const set="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?",lim=2**32-2**32%set.length,a=new Uint32Array(1);let o="";while(o.length<+$("pl").value){crypto.getRandomValues(a);if(a[0]<lim)o+=set[a[0]%set.length]}$("po").value=o;$("plv").textContent=$("pl").value;say("pm","")}
+$("pl").oninput=$("pg").onclick=pass;$("pc").onclick=()=>copy($("po").value,"pm");pass();
+function emi(){const P=+$("ep").value,r=+$("er").value/1200,n=+$("en").value;if(!(P>0&&r>=0&&Number.isInteger(n)&&n>0&&n<=600))return say("em","Enter an amount, a rate of 0 or more and 1 to 600 months.",true);const m=r?P*r/(1-Math.pow(1+r,-n)):P/n,f=v=>"₹"+Math.round(v).toLocaleString("en-IN");say("em",`Monthly EMI ${f(m)}. Total ${f(m*n)}, interest ${f(m*n-P)}.`)}
+$("ep").oninput=$("er").oninput=$("en").oninput=emi;emi();
+$("ad").onchange=()=>{const v=$("ad").value,b=new Date(v+"T00:00"),t=new Date();t.setHours(0,0,0,0);if(!v||b>t)return say("am","Choose a date that is not in the future.",true);
+const add=m=>{const d=new Date(b);d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(b.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d};
+let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();if(add(m)>t)m--;say("am",`${Math.floor(m/12)} years, ${m%12} months, ${Math.round((t-add(m))/864e5)} days`)};

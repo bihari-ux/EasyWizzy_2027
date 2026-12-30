@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove PDF Pages | ToolMitra</title>
+<meta name="description" content="Delete pages you do not need.">
+<meta property="og:title" content="Remove PDF Pages | ToolMitra">
+<meta property="og:description" content="Delete pages you do not need.">
+<meta property="og:type" content="website">
+<meta name="author" content="Bihari Kumar Rawat">
+<meta name="keywords" content="ToolMitra, ToolMitra Bihari, Bihari Babu, Bihari Kumar Rawat">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ToolMitra","alternateName":"ToolMitra Bihari","creator":{"@type":"Person","name":"Bihari Kumar Rawat","alternateName":"Bihari Babu"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.3ecc9e24.css">
+<link rel="canonical" href="https://YOURDOMAIN.com/remove.html">
+<meta property="og:url" content="https://YOURDOMAIN.com/remove.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove PDF Pages", "description": "Delete pages you do not need.", "url": "https://YOURDOMAIN.com/remove.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any"}</script>
+</head>
+<body data-page="remove">
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="index.html">Tool<b>Mitra</b></a>
+<button class="alt" id="menu" aria-expanded="false">Menu</button><a href="index.html">Home</a><a href="smile.html"><b>Smile Frame</b></a><a href="dash.html">Dashboard</a><a href="pdftools.html">PDF tools</a><a href="tools.html">All tools</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><button class="alt" id="theme" aria-pressed="false">Dark mode</button>
+</nav></header>
+<main>
+<section class="view" id="v-home">
+<div class="home"><div class="wrap">
+<h1>Everything You Need,<br>All in One Place</h1>
+<p>PDF, photo, calculator and writing tools. Free, with no sign-up.</p>
+<input id="search" type="search" placeholder="Search 28 tools, e.g. PDF, photo, EMI" aria-label="Search tools">
+<h2>Most needed tools</h2><div class="major"><a href="photo.html"><b>📷</b>Photo Resizer<small>Click to open</small></a><a href="compress.html"><b>📄</b>PDF Compressor<small>Click to open</small></a><a href="img2pdf.html"><b>🖼️</b>Image to PDF<small>Click to open</small></a><a href="sign.html"><b>✍️</b>Signature Maker<small>Click to open</small></a><a href="resume.html"><b>💼</b>Resume Maker<small>Click to open</small></a><a href="qr.html"><b>🔳</b>QR Code<small>Click to open</small></a></div>
+</div></div>
+<div class="showcase"><div class="wrap"><h2>All tools</h2><div class="chips" id="hcat"></div><div class="grid" id="homeCards"></div><p id="none" hidden>No tool matches. Try “QR”, “image” or “EMI”.</p></div></div>
+<div class="wrap">
+<div class="ad">Advertisement</div>
+<h2>Everyday jobs, sorted</h2><div class="grid"><div class="card"><h3>For shops</h3><p>Make a Wi-Fi or website QR code for your counter.</p></div><div class="card"><h3>For students</h3><p>Count essay words and check your exact age for forms.</p></div><div class="card"><h3>For developers</h3><p>Validate JSON and create strong passwords.</p></div></div>
+<h2>How it works</h2><ol style="padding-left:20px"><li>Pick a tool from the homepage or dashboard.</li><li>Enter your text, numbers or file.</li><li>Copy or download the result.</li></ol>
+<h2>Why choose ToolMitra</h2>
+<div class="grid"><div class="card"><h3>Private</h3><p>Your text, images and JSON are processed in your browser.</p></div><div class="card"><h3>Free</h3><p>Use every tool without an account.</p></div><div class="card"><h3>Works on phones</h3><p>Layouts adjust to small and large screens.</p></div></div>
+<h2>Questions</h2>
+<details><summary>Is ToolMitra free?</summary><p>Yes. All tools are free to use.</p></details>
+<details><summary>Are my files uploaded?</summary><p>No. The tools do their work on your device.</p></details>
+<details><summary>Do I need to install anything?</summary><p>No. A modern browser is enough.</p></details>
+</div></section>
+
+<section class="view" id="v-dash"><div class="wrap"><div class="dash">
+<aside class="side" id="side"></aside><div><h1 style="font-size:30px" id="hi">Overview</h1><p>Your activity, saved only in this browser.</p>
+<div class="stats"><div class="card dark"><p>Tool visits</p><div class="num" id="d1">0</div></div><div class="card"><p>Visits today</p><div class="num" id="d2">0</div></div><div class="card"><p>Tools tried</p><div class="num" id="d4">0</div></div><div class="card"><p>Most used</p><h3 id="d3">None yet</h3></div></div>
+<div class="card"><h3>Activity</h3><div class="chips" id="range"><button class="alt sel" data-r="7">7 days</button><button class="alt" data-r="30">30 days</button></div><svg id="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img"></svg><p id="cl"></p></div>
+<div class="split"><div class="card"><h3>Quick launch</h3><div class="quick" id="quick"></div></div><div class="card"><h3>Recent activity</h3><div id="recent"></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Visits by tool</h3><div class="bars" id="bytool"></div></div>
+<div class="row"><button class="alt" id="dclear">Clear activity</button></div></div></div></div></section>
+
+<section class="view" id="v-words"><div class="wrap"><h1>Word Counter</h1><p>Count words, characters and reading time.</p><div class="panel"><textarea id="wt" aria-label="Your text" placeholder="Type or paste text"></textarea><div class="msg" id="wm" role="status">0 words</div></div></div></section>
+<section class="view" id="v-pass"><div class="wrap"><h1>Password Generator</h1><p>Create random passwords on your device.</p><div class="panel"><label for="pl">Length: <span id="plv">16</span></label><input type="range" id="pl" min="8" max="64" value="16"><label for="po">Password</label><input id="po" readonly><div class="row"><button id="pg">Generate</button><button class="alt" id="pc">Copy</button></div><div class="msg" id="pm" role="status"></div></div></div></section>
+<section class="view" id="v-emi"><div class="wrap"><h1>EMI Calculator</h1><p>Estimate your monthly loan payment.</p><div class="panel"><label for="ep">Loan amount (₹)</label><input type="number" id="ep" value="500000"><label for="er">Yearly interest (%)</label><input type="number" id="er" value="9" step="0.1"><label for="en">Months</label><input type="number" id="en" value="60"><div class="msg" id="em" role="status"></div></div></div></section>
+<section class="view" id="v-age"><div class="wrap"><h1>Age Calculator</h1><p>Find your exact age today.</p><div class="panel"><label for="ad">Date of birth</label><input type="date" id="ad"><div class="msg" id="am" role="status"></div></div></div></section>
+
+<section class="view" id="v-photo"><div class="wrap"><h1>Form Photo Resizer</h1><p>Make a photo or signature fit the pixel and KB limits of an application form.</p><div class="two"><div class="panel"><label for="rf">Photo or signature</label><input type="file" id="rf" accept="image/jpeg,image/png,image/webp"><label for="rw">Width (px)</label><input type="number" id="rw" value="200"><label for="rh">Height (px)</label><input type="number" id="rh" value="230"><label for="rk">Maximum size (KB)</label><input type="number" id="rk" value="50"><div class="row"><button id="rg">Resize photo</button></div></div><div class="panel"><img id="rp" alt="Resized photo preview" hidden><div class="msg" id="rm" role="status">Check your form’s instructions for the exact limits.</div><div class="row"><button id="rd" disabled>Download JPG</button></div></div></div></div></section>
+<section class="view" id="v-gst"><div class="wrap"><h1>GST Calculator</h1><p>Add GST to a price or remove it from a total.</p><div class="panel"><label for="ga">Amount (₹)</label><input type="number" id="ga" value="1000"><label for="gr">GST rate (%)</label><input type="number" id="gr" value="18" step="0.01"><label for="gm">Calculation</label><select id="gm"><option value="add">Add GST</option><option value="remove">Remove GST</option></select><div class="msg" id="gmsg" role="status"></div></div></div></section>
+<section class="view" id="v-percent"><div class="wrap"><h1>Percentage Calculator</h1><p>Solve common percentage questions.</p><div class="panel"><label for="xm">Question</label><select id="xm"><option value="of">What is A% of B?</option><option value="is">A is what % of B?</option><option value="change">Percentage change from A to B</option></select><label for="xa">A</label><input type="number" id="xa" value="20"><label for="xb">B</label><input type="number" id="xb" value="500"><div class="msg" id="xmsg" role="status"></div></div></div></section>
+
+<section class="view" id="v-pdftools"><div class="wrap"><h1>PDF tools</h1><p>Your files are processed on your device and are not uploaded.</p><div class="grid" id="pdfCards" style="margin-top:24px"></div></div></section>
+<section class="view on" id="v-pdf"><div class="wrap"><h1 id="ph">Remove PDF Pages</h1><p id="pd">Delete pages you do not need.</p><div class="panel" style="margin-top:20px">
+<div class="drop" id="drop"><label for="pf">Choose files or drag them here</label><input type="file" id="pf"></div><div id="plist"></div>
+<div id="o-target"><label for="pkb">Target size in KB</label><input type="number" id="pkb" value="200" min="20"><p>Pages become images, so text can no longer be selected or searched. Keep your original.</p></div>
+<div id="o-size"><label for="psize">Page size</label><select id="psize"><option value="a4">A4 with margin</option><option value="fit">Same as image</option></select></div>
+<div id="o-pages"><label for="pr">Pages, for example 1-3,5</label><input id="pr"></div>
+<div id="o-angle"><label for="pa">Turn clockwise</label><select id="pa"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+<div id="o-text"><label for="pw">Watermark text (English)</label><input id="pw" value="CONFIDENTIAL" maxlength="40"></div>
+<div class="row"><button id="prun">Create file</button><button class="alt" id="pclear">Clear</button></div><div class="msg" id="pmsg" role="status"></div><div class="grid" id="pout"></div></div></div></section>
+
+<section class="view" id="v-video"><div class="wrap"><h1>Video Screenshot</h1><p>Take pictures from a video of up to 15 seconds. The video stays on your device.</p><div class="panel" style="margin-top:20px"><label for="vf">Choose a video (MP4 or WebM)</label><input type="file" id="vf" accept="video/mp4,video/webm,video/quicktime"><video id="vv" controls muted playsinline preload="auto" hidden></video><label for="vs">Automatic screenshot every</label><select id="vs"><option value="1">1 second</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select><div class="row"><button id="vnow" disabled>Capture this frame</button><button id="vauto" disabled>Capture automatically</button><button class="alt" id="vclear">Clear</button></div><div class="msg" id="vm" role="status"></div><div class="grid" id="vshots"></div></div></div></section>
+<section class="view" id="v-imgconv"><div class="wrap"><h1>Image Converter</h1><p>Change an image to JPG, PNG or WebP.</p><div class="panel"><label for="cf1">Image</label><input type="file" id="cf1" accept="image/*"><label for="ct">Convert to</label><select id="ct"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select><div class="row"><button id="cgo">Convert and download</button></div><div class="msg" id="cmg" role="status"></div></div></div></section>
+<section class="view" id="v-case"><div class="wrap"><h1>Text Case Converter</h1><p>Fix capital and small letters in one click.</p><div class="panel"><textarea id="tc" aria-label="Your text"></textarea><div class="row"><button data-c="up">UPPERCASE</button><button data-c="low">lowercase</button><button data-c="title">Title Case</button><button class="alt" id="tcopy">Copy</button></div><div class="msg" id="tm" role="status"></div></div></div></section>
+
+<section class="view" id="v-translate"><div class="wrap"><h1>Translator</h1><p>Translate between Hindi, English and Bhojpuri using Google Translate. Your text is sent to Google and the result opens in a new tab.</p><div class="panel" style="margin-top:20px"><label for="ts">From</label><select id="ts"><option value="auto">Detect language</option><option value="hi">Hindi</option><option value="en">English</option><option value="bho">Bhojpuri</option></select><label for="tt">To</label><select id="tt"><option value="hi">Hindi</option><option value="en">English</option><option value="bho">Bhojpuri</option></select><label for="tx">Text</label><textarea id="tx" maxlength="1500" style="font-family:inherit"></textarea><div class="row"><button id="tgo">Translate on Google</button><button class="alt" id="tsw">Swap languages</button></div><div class="msg" id="trm" role="status"></div><p>Haryanvi is not offered here. You can try <a href="https://www.polytranslator.com/haryanvi/" target="_blank" rel="noopener noreferrer"><u>Polytranslator’s Haryanvi translator</u></a>, a separate service we have not tested.</p></div></div></section>
+
+<section class="view" id="v-resume"><div class="wrap"><h1 class="noprint">Resume Maker</h1><p class="noprint">Fill the form, then choose “Save as PDF” in the print window. Nothing is saved, so keep this page open until you finish.</p><div class="two"><div class="panel rf noprint"><label for="rName">Full name</label><input id="rName"><label for="rRole">Job title</label><input id="rRole"><label for="rContact">Phone, email, city</label><input id="rContact"><label for="rSummary">About you</label><textarea id="rSummary"></textarea><label for="rExperience">Experience</label><textarea id="rExperience"></textarea><label for="rEducation">Education</label><textarea id="rEducation"></textarea><label for="rSkills">Skills</label><textarea id="rSkills"></textarea><div class="row"><button id="rprint">Print or save as PDF</button></div></div><div id="rsheet"></div></div></div></section>
+<section class="view" id="v-sip"><div class="wrap"><h1>SIP Calculator</h1><p>Estimate the future value of a monthly investment.</p><div class="panel"><label for="sm">Monthly investment (₹)</label><input type="number" id="sm" value="5000"><label for="sr">Assumed yearly return (%)</label><input type="number" id="sr" value="12" step="0.5"><label for="sy">Years</label><input type="number" id="sy" value="10"><div class="msg" id="smsg" role="status"></div><p>This is an estimate, not financial advice. Returns are not guaranteed.</p></div></div></section>
+
+<section class="view" id="v-smile"><div class="wrap"><h1>Smile Frame</h1><p>Take a photo, see your smile score and download it in a frame. Your photo stays on your device. The kind words are random and just for fun.</p><div class="two"><div class="panel"><video id="sv" autoplay muted playsinline hidden></video><div class="row"><button id="sopen">Open camera</button><button id="ssnap" hidden>Take photo</button></div><label for="sphone">Phone camera (use this if Open camera fails)</label><input type="file" id="sphone" accept="image/*" capture="user"><label for="sf">Or choose from gallery</label><input type="file" id="sf" accept="image/*"><label for="sn">Name (optional)</label><input id="sn" maxlength="24"><label for="sfr">Frame</label><select id="sfr"><option value="0">Royal purple</option><option value="1">Golden</option><option value="2">Garden green</option><option value="3">Sweet pink</option></select></div><div class="panel"><canvas id="sc" width="1080" height="1350" hidden></canvas><div class="msg" id="sm2" role="status">Take or choose a photo.</div><div class="row"><button id="sd" disabled>Download photo</button><button class="alt" id="swords" disabled>New words</button></div><div id="ssave" hidden><p>If the download did not start, press and hold this picture (or right-click it) and save it.</p><img id="simg" alt="Your framed photo"></div></div></div></div></section>
+
+<section class="view" id="v-sign"><div class="wrap"><h1>Signature Maker</h1><p>Sign with your finger or mouse and download it for online forms.</p><div class="panel" style="margin-top:20px"><canvas id="pad" width="600" height="200" aria-label="Signature drawing area"></canvas><label for="ink">Ink colour</label><select id="ink"><option value="#000000">Black</option><option value="#0b2a8a">Blue</option></select><label for="pen">Pen thickness</label><input type="range" id="pen" min="2" max="10" value="4"><div class="row"><button id="sjpg">Download JPG</button><button id="spng">Download transparent PNG</button><button class="alt" id="sclr">Clear</button></div><div class="msg" id="sgm" role="status">Sign inside the box.</div></div></div></section>
+
+<section class="view" id="v-tools"><div class="wrap"><h1>All tools</h1><div class="grid" id="allCards" style="margin-top:24px"></div></div></section>
+<section class="view" id="v-categories"><div class="wrap"><h1>Categories</h1><div id="cats"></div></div></section>
+
+<section class="view" id="v-qr"><div class="wrap"><h1>QR Code Generator</h1><p>Turn a link or any text into a QR code.</p>
+<div class="two"><div class="panel">
+<div class="chips" id="qtypes"></div><label for="qt" id="ql">Website URL</label><textarea id="qt" style="min-height:100px" placeholder="https://example.com"></textarea><div id="qbw" hidden><label for="qb" id="qbl"></label><input id="qb"></div>
+<label for="qlogo">Photo or logo in the centre (optional)</label><input type="file" id="qlogo" accept="image/*"><div class="row"><button class="alt" id="qlx">Remove image</button></div><p>To share a whole photo, upload it to Google Drive or similar, allow viewing by link, and paste that link above.</p><label>Color presets</label><div class="chips" id="pre"></div><label for="ec">Error correction</label><select id="ec"><option value="L">Low 7%</option><option value="M" selected>Medium 15%</option><option value="Q">Quartile 25%</option><option value="H">High 30%</option></select>
+<label for="fg">Foreground</label><input type="color" id="fg" value="#14153a">
+<label for="bg">Background</label><input type="color" id="bg" value="#ffffff">
+<label for="qs">Size: <span id="qsv">384</span> px</label><input type="range" id="qs" min="192" max="1024" step="32" value="384">
+<div class="row"><button class="alt" id="qcopy">Copy text</button></div></div>
+<div class="panel"><canvas id="qc" hidden></canvas><div class="msg" id="qm" role="status">Type something to create your code.</div><div class="row"><button id="qd" disabled>Download PNG</button><button class="alt" id="qsvg" disabled>Download SVG</button></div></div></div>
+</div></section>
+
+<section class="view" id="v-image"><div class="wrap"><h1>Image Compressor</h1><p>Shrink JPG, PNG and WebP images up to 25 MB.</p>
+<div class="two"><div class="panel">
+<label for="if">Choose an image</label><input type="file" id="if" accept="image/jpeg,image/png,image/webp">
+<label for="it">Output format</label><select id="it"><option value="image/webp">WebP (keeps transparency)</option><option value="image/jpeg">JPG (white background)</option></select>
+<label for="iq">Quality: <span id="iqv">75</span>%</label><input type="range" id="iq" min="10" max="100" value="75">
+<div class="row"><button class="alt" id="ir">Clear</button></div></div>
+<div class="panel"><img id="ip" alt="Preview of compressed image" hidden><div class="msg" id="im" role="status">No image selected.</div><div class="row"><button id="id" disabled>Download image</button></div></div></div>
+</div></section>
+
+<section class="view" id="v-json"><div class="wrap"><h1>JSON Formatter</h1><p>Format, minify and check JSON.</p>
+<div class="panel" style="margin-top:24px"><label for="jt">JSON</label><textarea id="jt" spellcheck="false" placeholder='{"name":"ToolMitra"}'></textarea>
+<div class="row"><button data-j="format">Format</button><button data-j="min">Minify</button><button data-j="check">Validate</button><button class="alt" data-j="copy">Copy</button><button class="alt" data-j="save">Download</button><button class="alt" data-j="clear">Clear</button></div>
+<div class="msg" id="jm" role="status"></div></div></div></section>
+
+<section class="view" id="v-unit"><div class="wrap"><h1>Unit Converter</h1><p>Convert length, weight and temperature.</p>
+<div class="panel" style="margin-top:24px"><label for="uc">Measure</label><select id="uc"><option>Length</option><option>Weight</option><option>Temperature</option></select>
+<div class="two"><div><label for="ua">From</label><input type="number" id="ua" value="1" step="any"><select id="uf" aria-label="From unit"></select></div>
+<div><label for="ub">To</label><input id="ub" readonly><select id="ut" aria-label="To unit"></select></div></div>
+<div class="row"><button id="us">Swap units</button><button class="alt" id="ur">Reset</button></div><div class="msg err" id="um" role="status"></div></div></div></section>
+
+<div class="wrap" id="extra" hidden><div class="ad">Advertisement</div><h2>How to use</h2><p id="how"></p><h2>Questions</h2><div id="faq"></div><h2>Related tools</h2><div class="grid" id="rel"></div></div>
+
+<section class="view" id="v-about"><div class="hero" style="margin-top:-36px"><div class="wrap"><h1>About ToolMitra</h1><p>Smart Tools. Simple Solutions. Free online utilities for users in India and around the world.</p></div></div><div class="wrap">
+<h2>Who made ToolMitra</h2><p>ToolMitra, also called ToolMitra Bihari, is a free online tools website made by Bihari Babu.</p>
+<h2>Our aim</h2><p>Small jobs like making a QR code or shrinking a photo should not need an app install or an account. “Mitra” means friend, and that is how we want these tools to feel.</p>
+<h2>What we value</h2><div class="grid"><div class="card"><h3>Privacy</h3><p>Your files and text are processed on your own device.</p></div><div class="card"><h3>Simplicity</h3><p>Each tool does one job with clear steps.</p></div><div class="card"><h3>Free access</h3><p>No sign-up is needed.</p></div></div>
+<h2>What you can do here</h2><p>Create QR codes, compress images, format JSON, convert units, count words, generate passwords, and calculate EMI, age, GST or percentages, and resize photos for forms.</p>
+<div class="row"><a href="tools.html"><button>See all tools</button></a><a href="contact.html"><button class="alt">Contact us</button></a></div></div></section>
+
+<section class="view" id="v-contact"><div class="wrap"><h1>Contact us</h1><p>Report a problem, suggest a tool or share feedback.</p><div class="two">
+<form id="cf" class="panel"><label for="cn">Name</label><input id="cn" required><label for="cs">Topic</label><select id="cs"><option>Feedback</option><option>Report a problem</option><option>Suggest a tool</option><option>Business enquiry</option></select><label for="cm">Message</label><textarea id="cm" required minlength="10" style="min-height:150px;font-family:inherit"></textarea><div class="row"><button>Open email to send</button></div><p>Your email app opens with the message. Press send there.</p></form>
+<div><div class="card"><h3>Email</h3><p id="cmail"></p><div class="row"><button class="alt" id="cc">Copy address</button></div><div class="msg" id="cmsg" role="status"></div></div>
+<h2>Before you write</h2><details><summary>A tool is not working</summary><p>Tell us the tool name, your browser and what happened.</p></details><details><summary>Should I send my files?</summary><p>Please do not email private documents or passwords.</p></details><details><summary>Can I suggest a new tool?</summary><p>Yes. Choose “Suggest a tool” and describe the job you want done.</p></details></div></div></div></section>
+
+<section class="view" id="v-page"><div class="wrap"><h1 id="pt"></h1><p id="pb" style="margin-top:16px"></p>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="fgrid"><div><a class="logo" href="index.html">Tool<b>Mitra</b></a><p>Smart Tools. Simple Solutions.<br>Free online tools for India and the world.</p></div><div><h3>Popular tools</h3><a href="qr.html">QR Code Generator</a><a href="image.html">Image Compressor</a><a href="photo.html">Form Photo Resizer</a><a href="resume.html">Resume Maker</a><a href="translate.html">Translator</a></div><div><h3>PDF and money</h3><a href="pdftools.html">All PDF tools</a><a href="compress.html">PDF Compressor</a><a href="img2pdf.html">Image to PDF</a><a href="sip.html">SIP Calculator</a><a href="emi.html">EMI Calculator</a></div><div><h3>ToolMitra</h3><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="fbot"><span>© <span id="yr"></span> ToolMitra</span><span>Made with <span style="color:#ff6b81">♥</span> by <strong>Bihari Babu</strong></span><button class="alt" id="totop">Back to top</button></div></div></footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="assets/app.c3fde19e.js"></script>
+</body>
+</html>
