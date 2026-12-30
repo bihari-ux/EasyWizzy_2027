@@ -134,6 +134,7 @@ finally{if(me===pjob)$("prun").disabled=false}};
 let cam=null,camJob=0;
 function stopCam(){camJob++;if(cam)cam.getTracks().forEach(t=>t.stop());cam=null;$("sv").srcObject=null;$("sv").hidden=$("ssnap").hidden=true;$("sopen").hidden=false}
 onhashchange=route;route();
+if($("backbtn"))$("backbtn").onclick=()=>{let same=false;try{same=!!document.referrer&&(location.protocol==="file:"||new URL(document.referrer).origin===location.origin)}catch(e){}if((same||(location.protocol==="file:"&&!document.referrer))&&history.length>1){history.back();return}location.href="index.html"};
 $("cf").onsubmit=e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=${encodeURIComponent($("cs").value+" from "+$("cn").value)}&body=${encodeURIComponent($("cm").value)}`};
 
 $("cmail").textContent=EMAIL;$("cc").onclick=()=>copy(EMAIL,"cmsg");

@@ -109,3 +109,12 @@ html,body{overflow-x:hidden}.grid,.two,.split,.dash>div,.panel,.card{min-width:0
 .home .major a:hover::before{transform:scale(2.2)}.home .major a:hover::after{left:120%}.home .major a:hover b{transform:rotate(-10deg) scale(1.12)}
 @media(max-width:480px){.home .major{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){.home .major a,.home .major a *,.home .major a::before,.home .major a::after{transition:none}}
+.backbar{padding-top:20px}
+.backbar~.view.on>.wrap{padding-top:16px}
+.backbar~#v-about .hero{margin-top:16px!important}
+.backbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:40px;transition:border-color .2s,color .2s}
+.backbtn:hover{border-color:var(--violet);color:var(--violet)}
+.night .backbtn:hover{color:#fff}
+.backbtn svg{transition:transform .2s;flex-shrink:0}
+.backbtn:hover svg{transform:translateX(-3px)}
+@media print{body.cv .backbar{display:none!important}}
