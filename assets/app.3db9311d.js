@@ -41,7 +41,15 @@ resume:["Resume Maker","CV","Writing","Make a simple resume and save it as PDF."
 sip:["SIP Calculator","SIP","Finance","Estimate SIP returns.","Enter the monthly amount, assumed return and years.",[["Are taxes and fees included?","No."]]]});
 TOOLS.smile=["Smile Frame","☺","Images","Take a photo, get a smile score and a frame.","Open the camera or choose a photo, pick a frame and download.",[["Is the smile score exact?","No. It is a software estimate of a happy expression."],["Can a photo show someone’s nature?","No. The words are random compliments for fun."]]];
 TOOLS.sign=["Signature Maker","✍","Images","Draw your signature and download it.","Sign in the box, then download JPG or PNG.",[["Can I set an exact KB or pixel size?","Download it, then use Form Photo Resizer. It crops to fit, so check the preview."]]];
-const EX={smile:["📸","Say cheese!",320,"pop"],qr:["🔳","Scan and go",225,"spin"],image:["🗜️","Same photo, smaller size",160,"squeeze"],json:["🧩","Tidy your code",215,"shake"],unit:["📏","Metres to miles",190,"swing"],words:["📝","Every word counts",245,"write"],pass:["🔐","Lock it strong",355,"shake"],emi:["🏦","Plan your loan",30,"bounce"],age:["🎂","How old today?",335,"swing"],photo:["🪪","Form ready photo",175,"pop"],gst:["🧾","Tax in a tap",42,"write"],percent:["💯","Quick maths",265,"spin"],compress:["📦","Fit the upload limit",10,"squeeze"],img2pdf:["🖼️","Photos become pages",290,"pop"],merge:["🔗","Many files, one PDF",200,"slide"],split:["✂️","Keep the pages you need",348,"swing"],remove:["🗑️","Drop extra pages",0,"shake"],rotate:["🔄","Turn it upright",140,"spin"],pagenum:["🔢","Number every page",230,"bounce"],watermark:["💧","Mark it yours",205,"bounce"],pdf2jpg:["🌄","Pages become pictures",25,"slide"],video:["🎬","Catch the best frame",275,"pop"],imgconv:["🔁","JPG, PNG or WebP",120,"spin"],case:["🔠","Fix capitals fast",255,"bounce"],translate:["🌐","Hindi, English, Bhojpuri",195,"spin"],resume:["💼","Get job ready",220,"swing"],sip:["📈","Watch savings grow",135,"rise"],sign:["✍️","Sign on screen",235,"write"]};
+Object.assign(TOOLS,{
+profitloss:["Profit & Loss Calculator","P&L","Finance","Calculate profit, loss, margin and percentage.","Enter cost price, selling price and quantity.",[["How is profit percentage calculated?","Profit divided by Cost Price, multiplied by 100. Margin % is Profit divided by Selling Price."],["Can I check multiple items?","Yes, enter the quantity."]]],
+time:["Time Calculator","⏱","Calculators","Add, subtract or find difference between times.","Choose Add, Subtract or Time Difference and enter your values.",[["Does Time Difference support overnight times?","Yes. If end time is earlier than start time, it counts across midnight."]]],
+bmi:["BMI Calculator","BMI","Calculators","Check Body Mass Index and healthy weight range.","Choose cm or feet & inches, then enter height and weight.",[["What is a normal BMI?","18.5 to 24.9 for most adults."],["Is BMI medical advice?","No, it is a general screening guide."]]],
+random:["Random Number Generator","1·9","Utilities","Pick random numbers on your device.","Set min, max and count, then click Generate.",[["Are numbers truly random?","Yes, generated with crypto.getRandomValues on your device."]]],
+url:["URL Encoder / Decoder","%20","Developer","Encode or decode URLs and query parameters.","Paste text or a URL and choose Encode or Decode.",[["What is the difference between Encode and Encode full URL?","Encode escapes /, ? and & for query parameters; Encode full URL keeps the address structure intact."]]],
+reverse:["Text Reverse","⇄","Writing","Reverse text by characters, words or lines.","Type or paste text to reverse it instantly, or pick a mode.",[["Do Hindi matras and emojis stay intact?","Yes, character clusters are preserved in modern browsers."]]]
+});
+const EX={profitloss:["💹","Track profit & margin",145,"rise"],time:["⏱️","Add, subtract or compare",210,"spin"],bmi:["⚖️","Check healthy BMI",165,"bounce"],random:["🎲","Pick fair numbers",280,"pop"],url:["🔗","Encode & decode URLs",200,"slide"],reverse:["🔁","Flip text & lines fast",310,"swing"],smile:["📸","Say cheese!",320,"pop"],qr:["🔳","Scan and go",225,"spin"],image:["🗜️","Same photo, smaller size",160,"squeeze"],json:["🧩","Tidy your code",215,"shake"],unit:["📏","Metres to miles",190,"swing"],words:["📝","Every word counts",245,"write"],pass:["🔐","Lock it strong",355,"shake"],emi:["🏦","Plan your loan",30,"bounce"],age:["🎂","How old today?",335,"swing"],photo:["🪪","Form ready photo",175,"pop"],gst:["🧾","Tax in a tap",42,"write"],percent:["💯","Quick maths",265,"spin"],compress:["📦","Fit the upload limit",10,"squeeze"],img2pdf:["🖼️","Photos become pages",290,"pop"],merge:["🔗","Many files, one PDF",200,"slide"],split:["✂️","Keep the pages you need",348,"swing"],remove:["🗑️","Drop extra pages",0,"shake"],rotate:["🔄","Turn it upright",140,"spin"],pagenum:["🔢","Number every page",230,"bounce"],watermark:["💧","Mark it yours",205,"bounce"],pdf2jpg:["🌄","Pages become pictures",25,"slide"],video:["🎬","Catch the best frame",275,"pop"],imgconv:["🔁","JPG, PNG or WebP",120,"spin"],case:["🔠","Fix capitals fast",255,"bounce"],translate:["🌐","Hindi, English, Bhojpuri",195,"spin"],resume:["💼","Get job ready",220,"swing"],sip:["📈","Watch savings grow",135,"rise"],sign:["✍️","Sign on screen",235,"write"]};
 const card=k=>{const t=TOOLS[k],x=EX[k];return `<a class="flip" href="${k}.html" style="--h:${x[2]}"><span class="inner"><span class="face front"><b class="a-${x[3]}">${x[0]}</b><strong>${t[0]}</strong><span>${t[3]}</span><em>Click to open</em></span><span class="face back"><b class="a-${x[3]}">${x[0]}</b><strong>${x[1]}</strong><em>Open ${t[0]}</em></span></span></a>`};
 const keys=["smile",...Object.keys(TOOLS).filter(k=>k!=="smile")];
 $("homeCards").innerHTML=$("allCards").innerHTML=keys.map(card).join("");
@@ -233,7 +241,7 @@ units();
 
 let hc="All";
 function homeFilter(){const q=$("search").value.trim().toLowerCase();let n=0;[...$("homeCards").children].forEach((c,i)=>{const cat=TOOLS[keys[i]][2];c.hidden=!(c.textContent.toLowerCase()+cat.toLowerCase()).includes(q)||(hc!=="All"&&cat!==hc);n+=!c.hidden});$("none").hidden=n>0}
-const COL={PDF:"#e5484d",Images:"#0a8f6a",Finance:"#c77700",Writing:"#2563eb",Calculators:"#0891b2"};
+const COL={PDF:"#e5484d",Images:"#0a8f6a",Finance:"#c77700",Writing:"#2563eb",Calculators:"#0891b2",Utilities:"#7c3aed",Developer:"#0f766e",Video:"#be185d"};
 [...$("homeCards").children].forEach((c,i)=>{const v=COL[TOOLS[keys[i]][2]];if(v)c.style.setProperty("--c",v)});
 ["All",...new Set(keys.map(k=>TOOLS[k][2]))].forEach(n=>{const b=document.createElement("button");b.className="alt"+(n===hc?" sel":"");b.textContent=n;b.onclick=()=>{hc=n;[...$("hcat").children].forEach(x=>x.classList.toggle("sel",x===b));homeFilter()};$("hcat").append(b)});
 $("search").oninput=homeFilter;
@@ -476,3 +484,64 @@ $("ep").oninput=$("er").oninput=$("en").oninput=emi;emi();
 $("ad").onchange=()=>{const v=$("ad").value,b=new Date(v+"T00:00"),t=new Date();t.setHours(0,0,0,0);if(!v||b>t)return say("am","Choose a date that is not in the future.",true);
 const add=m=>{const d=new Date(b);d.setDate(1);d.setMonth(d.getMonth()+m);d.setDate(Math.min(b.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d};
 let m=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth();if(add(m)>t)m--;say("am",`${Math.floor(m/12)} years, ${m%12} months, ${Math.round((t-add(m))/864e5)} days`)};
+
+function profitLoss(){const c=parseFloat($("plc").value),s=parseFloat($("pls").value),q=parseInt($("plq").value,10);
+if(!(c>=0&&s>=0&&Number.isInteger(q)&&q>=1))return say("plm","Enter valid prices (0 or more) and quantity of 1 or more.",true);
+const tc=c*q,ts=s*q,d=ts-tc,pct=tc>0?Math.abs(d)/tc*100:0,mar=ts>0?Math.abs(d)/ts*100:0;
+if(d>0)say("plm",`Profit ${rs(d)} (${pct.toFixed(2)}% profit, ${mar.toFixed(2)}% margin). Total cost ${rs(tc)}, total sale ${rs(ts)}.`);
+else if(d<0)say("plm",`Loss ${rs(-d)} (${pct.toFixed(2)}% loss). Total cost ${rs(tc)}, total sale ${rs(ts)}.`,true);
+else say("plm",`No profit, no loss (break-even at ${rs(tc)}).`)}
+["plc","pls","plq"].forEach(i=>$(i).oninput=profitLoss);profitLoss();
+
+function timeCalc(){const m=$("tmd").value;$("tma1").hidden=m==="diff";$("tma2").hidden=m!=="diff";
+const fmt=sec=>{const neg=sec<0;let s=Math.abs(Math.round(sec));const h=Math.floor(s/3600);s%=3600;const mn=Math.floor(s/60);s%=60;return `${neg?"-":""}${h} hrs ${mn} mins ${s} secs (total ${(Math.abs(sec)/3600).toFixed(2)} hrs / ${(Math.abs(sec)/60).toFixed(2)} mins)`};
+if(m==="diff"){const a=$("tstart").value,b=$("tend").value;if(!a||!b)return say("tmsg","Choose both start and end times.",true);
+const [ah,am]=a.split(":").map(Number),[bh,bm]=b.split(":").map(Number);let diff=(bh*60+bm)-(ah*60+am);if(diff<0)diff+=1440;
+return say("tmsg",`Duration: ${Math.floor(diff/60)} hrs ${diff%60} mins (${diff} total minutes).`)}
+const h1=+$("th1").value,m1=+$("tm1").value,s1=+$("ts1").value,h2=+$("th2").value,m2=+$("tm2").value,s2=+$("ts2").value;
+if([h1,m1,s1,h2,m2,s2].some(v=>!Number.isFinite(v)||v<0))return say("tmsg","Enter valid non-negative numbers.",true);
+const t1=h1*3600+m1*60+s1,t2=h2*3600+m2*60+s2;
+say("tmsg","Result: "+fmt(m==="add"?t1+t2:t1-t2))}
+["tmd","th1","tm1","ts1","th2","tm2","ts2","tstart","tend"].forEach(i=>$(i).oninput=$(i).onchange=timeCalc);timeCalc();
+
+function bmiCalc(){const ft=$("bmu").value==="ft";$("bmcmw").hidden=ft;$("bmftw").hidden=!ft;
+const w=parseFloat($("bmwm").value),hcm=ft?(parseFloat($("bmft").value)*12+parseFloat($("bmin").value))*2.54:parseFloat($("bmcm").value);
+if(!(w>0&&hcm>=30&&hcm<=300))return say("bmsg","Enter a valid weight and height.",true);
+const hm=hcm/100,bmi=w/(hm*hm),cat=bmi<18.5?"Underweight":bmi<25?"Normal weight":bmi<30?"Overweight":"Obese";
+const lo=(18.5*hm*hm).toFixed(1),hi=(24.9*hm*hm).toFixed(1);
+say("bmsg",`BMI: ${bmi.toFixed(1)} (${cat}). Healthy weight for your height: ${lo} – ${hi} kg.`,bmi<18.5||bmi>=25)}
+["bmu","bmwm","bmcm","bmft","bmin"].forEach(i=>$(i).oninput=$(i).onchange=bmiCalc);bmiCalc();
+
+let lastRn="";
+function randNum(){const min=Math.ceil(+$("rnmin").value),max=Math.floor(+$("rnmax").value),qty=parseInt($("rnqty").value,10),uniq=$("rnuniq").value==="1";
+if(!(Number.isFinite(min)&&Number.isFinite(max)&&min<=max))return say("rnmsg","Minimum must be less than or equal to maximum.",true);
+const span=max-min+1;if(!(Number.isInteger(qty)&&qty>=1&&qty<=100))return say("rnmsg","Choose between 1 and 100 numbers.",true);
+if(uniq&&qty>span)return say("rnmsg",`Only ${span} unique numbers exist between ${min} and ${max}.`,true);
+if(span>0xffffffff)return say("rnmsg","Range is too large.",true);
+const pick=()=>{const lim=2**32-2**32%span,a=new Uint32Array(1);while(true){crypto.getRandomValues(a);if(a[0]<lim)return min+(a[0]%span)}};
+const out=[],used=new Set();while(out.length<qty){const v=pick();if(uniq){if(used.has(v))continue;used.add(v)}out.push(v)}
+lastRn=out.join(", ");say("rnmsg","Result: "+lastRn)}
+$("rngo").onclick=randNum;$("rncopy").onclick=()=>copy(lastRn,"rnmsg");randNum();
+
+document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const a=b.dataset.u,t=$("urin").value;
+if(a==="clear"){$("urin").value=$("urout").value="";return say("urmsg","Cleared.")}
+if(a==="copy")return copy($("urout").value,"urmsg");
+try{if(a==="enc")$("urout").value=encodeURIComponent(t);
+else if(a==="dec")$("urout").value=decodeURIComponent(t);
+else if(a==="fenc")$("urout").value=encodeURI(t);
+else $("urout").value=decodeURI(t);
+say("urmsg","Done.")}catch(e){say("urmsg","Invalid encoded URL text.",true)}});
+
+let rvMode="chars";
+const seg=s=>typeof Intl!=="undefined"&&Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(s)].map(x=>x.segment):[...s];
+function runRev(){const t=$("rvin").value;if(!t){$("rvout").value="";return say("rvmsg","")}
+let o=t;if(rvMode==="chars")o=seg(t).reverse().join("");
+else if(rvMode==="words")o=t.split(/(\s+)/).reverse().join("");
+else if(rvMode==="lines")o=t.split(/\r?\n/).reverse().join("\n");
+else o=t.replace(/\S+/g,w=>seg(w).reverse().join(""));
+$("rvout").value=o;say("rvmsg",`${seg(t).length} characters reversed.`)}
+document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const a=b.dataset.rv;
+if(a==="clear"){$("rvin").value=$("rvout").value="";return say("rvmsg","Cleared.")}
+if(a==="copy")return copy($("rvout").value,"rvmsg");
+rvMode=a;document.querySelectorAll("[data-rv]").forEach(x=>{if(!["copy","clear"].includes(x.dataset.rv))x.classList.toggle("alt",x!==b)});runRev()});
+$("rvin").oninput=runRev;
