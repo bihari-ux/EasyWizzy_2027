@@ -2,7 +2,6 @@
 "use strict";
 const EMAIL="hello@example.com"; // change to your address
 const $=id=>document.getElementById(id);
-(function(){const el=$("ew-load"),fill=$("ew-fill"),pct=$("ew-pct"),txt=$("ew-txt");if(!el||$("ew-3d"))return;const dur=matchMedia("(prefers-reduced-motion:reduce)").matches?60:660,t0=performance.now();function tick(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2.6),v=Math.round(e*100);if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";if(txt)txt.textContent=v>=88?"ASSEMBLED • READY":v>=52?"FUSING POWERS…":"UNITING POWERS…";if(p<1)requestAnimationFrame(tick);else{el.classList.add("done");setTimeout(()=>el.remove(),270)}}requestAnimationFrame(tick)})();
 const say=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle("err",!!bad)};
 const save=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 const copy=(t,id)=>{if(!t)return say(id,"Nothing to copy yet.",true);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say(id,"Copied."),()=>say(id,"Copy was blocked. Select the text and copy it.",true))};
